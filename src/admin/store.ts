@@ -35,6 +35,7 @@ interface AdminState {
     status: { type: 'success' | 'error'; message: string } | null;
     isSubmitting: boolean;
     selectedFiles: Map<string, File[]>;
+    libraryCategories: string[]; // Категории для autocomplete в библиотечной форме
     
     // Actions
     setActiveTab: (tab: TabType) => void;
@@ -48,6 +49,7 @@ interface AdminState {
     requestDelete: (id: number) => Promise<void>;
     submitForm: () => Promise<void>;
     setFormData: (updater: (prev: any) => any) => void;
+    fetchLibraryCategories: () => Promise<void>; // Загрузка списка категорий для библиотеки
 }
 
 const getInitialFormData = (activeTab: TabType) => {
@@ -75,14 +77,18 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     selectedFiles: new Map(),
 
     setFormData: (updater) => set(state => ({
-        formData: typeof updater === 'function' ? updater(state.formData) : updater
+        formData: typeof updater === 'function' ? updater(state.formData) : updater,
+        libraryCategories: typeof updater === 'function' ? state.libraryCategories : state.libraryCategories
     })),
 
     setActiveTab: (tab) => {
         set({ activeTab: tab, mode: 'list', editingId: null, status: null });
         get().resetForm();
         get().fetchItems();
+        if (tab === 'library') get().fetchLibraryCategories();
     },
+
+    setLibraryCategories: (categories: string[]) => set({ libraryCategories: categories }),
 
     setMode: (mode) => set({ mode }),
 
@@ -113,6 +119,18 @@ export const useAdminStore = create<AdminState>((set, get) => ({
         } catch (error) {
             console.error(`Failed to fetch items for ${manager}`, error);
             set({ items: [], status: {type: 'error', message: 'Failed to load list.'} });
+        }
+    },
+
+    fetchLibraryCategories: async () => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/library`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`Failed to fetch categories. Status: ${response.status}`);
+            const data = await response.json();
+            set({ libraryCategories: data.categories || [] });
+        } catch (error) {
+            console.error('Failed to fetch library categories', error);
+            set({ libraryCategories: [] });
         }
     },
 
@@ -246,3 +264,5 @@ export const useAdminStore = create<AdminState>((set, get) => ({
 
 // Fetch initial data for the default tab
 useAdminStore.getState().fetchItems();
+// Если стартовая вкладка — библиотека, сразу загружаем категории
+if (useAdminStore.getState().activeTab === 'library') useAdminStore.getState().fetchLibraryCategories();

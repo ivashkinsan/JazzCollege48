@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { TabType } from '../types';
 import { getVersionedAssetUrl } from '../../utils/assetVersion';
 import styles from '../AdminApp.module.css';
@@ -16,6 +16,17 @@ interface AdminFormFieldsProps {
 const AdminFormFields: React.FC<AdminFormFieldsProps> = ({ 
     activeTab, formData, selectedFiles, handleInputChange, handleFileChange, handleDeleteImage, setFormData 
 }) => {
+    const [libraryCategories, setLibraryCategories] = useState<string[]>([]);
+
+    // Загружаем список категорий для библиотеки
+    useEffect(() => {
+        if (activeTab === 'library') {
+            fetch('http://localhost:4000/api/library')
+                .then(res => res.json())
+                .then(data => setLibraryCategories(data.categories || []))
+                .catch(() => setLibraryCategories([]));
+        }
+    }, [activeTab]);
     switch (activeTab) {
         case 'news':
         case 'afisha':
@@ -176,10 +187,34 @@ const AdminFormFields: React.FC<AdminFormFieldsProps> = ({
         );
         case 'library': return (
             <>
-                <div className={styles.formGroup}><label>Название</label><input type="text" name="title" value={formData.title || ''} onChange={handleInputChange} required /></div>
-                <div className={styles.formGroup}><label>Категория</label><input type="text" name="category" value={formData.category || ''} onChange={handleInputChange} required /></div>
-                <div className={styles.formGroup}><label>URL</label><input type="url" name="url" value={formData.url || ''} onChange={handleInputChange} required /></div>
-                <div className={styles.formGroup}><label>Описание</label><textarea name="description" value={formData.description || ''} onChange={handleInputChange} rows={3}></textarea></div>
+                <div className={styles.formGroup}>
+                    <label>Название</label>
+                    <input type="text" name="title" value={formData.title || ''} onChange={handleInputChange} required />
+                </div>
+                <div className={styles.formGroup}>
+                    <label>Категория</label>
+                    <input 
+                        type="text" 
+                        name="category" 
+                        list="library-category-datalist"
+                        value={formData.category || ''} 
+                        onChange={handleInputChange} 
+                        required 
+                    />
+                    <datalist id="library-category-datalist">
+                        {libraryCategories.map(cat => (
+                            <option key={cat} value={cat} />
+                        ))}
+                    </datalist>
+                </div>
+                <div className={styles.formGroup}>
+                    <label>URL</label>
+                    <input type="url" name="url" value={formData.url || ''} onChange={handleInputChange} required />
+                </div>
+                <div className={styles.formGroup}>
+                    <label>Описание</label>
+                    <textarea name="description" value={formData.description || ''} onChange={handleInputChange} rows={3}></textarea>
+                </div>
             </>
         );
         default: return <p>Форма для этого раздела еще не реализована.</p>;

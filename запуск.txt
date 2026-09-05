@@ -1,0 +1,5 @@
+npm run admin
+
+npm run dev
+дописать в строке запущенной сборки
+http://localhost:5173/admin
