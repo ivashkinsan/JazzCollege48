@@ -41,6 +41,7 @@ const AdminList: React.FC<AdminListProps> = ({ activeTab, items, handleEditReque
                         {activeTab === 'graduates' && <th>Биография</th>}
                         {activeTab === 'graduates' && <th>Наша гордость</th>}
                         {!['graduates', 'news'].includes(activeTab) && <th>{isLibrary ? 'Категория' : 'Дата'}</th>}
+                        {isLibrary && <th>Город</th>}
                         {activeTab === 'news' && <>
                             <th>Дата</th>
                             <th>Подкатегория</th>
@@ -64,6 +65,7 @@ const AdminList: React.FC<AdminListProps> = ({ activeTab, items, handleEditReque
                             {activeTab === 'graduates' && <td>{item.bio ? item.bio.substring(0, 30) + '...' : 'N/A'}</td>}
                             {activeTab === 'graduates' && <td>{item.isFeatured ? 'Да' : 'Нет'}</td>}
                             {!['graduates', 'news'].includes(activeTab) && <td>{isLibrary ? item.category : (item.date ? new Date(item.date).toLocaleDateString() : '')}</td>}
+                        {isLibrary && <td>{item.city || '—'}</td>}
                             {activeTab === 'news' && <>
                                 <td>{item.date ? new Date(item.date).toLocaleDateString() : ''}</td>
                                 <td>{(item.subcategory && item.subcategory !== 'null') ? item.subcategory : '—'}</td>

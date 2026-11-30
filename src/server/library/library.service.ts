@@ -41,23 +41,23 @@ export class LibraryService {
   }
 
   async create(body: any) {
-    const { title, description, url, category } = body;
+    const { title, description, url, category, city, details } = body;
     const stmt = this.db.prepare(`
-        INSERT INTO library_links (title, description, url, category)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO library_links (title, description, url, category, city, details)
+        VALUES (?, ?, ?, ?, ?, ?)
     `);
-    const result = stmt.run(title, description, url, category);
+    const result = stmt.run(title, description, url, category, city || '', details || '');
     await generateStaticData();
     return { id: result.lastInsertRowid };
   }
 
   async update(id: string, body: any) {
-    const { title, description, url, category } = body;
+    const { title, description, url, category, city, details } = body;
     const stmt = this.db.prepare(`
-        UPDATE library_links SET title = ?, description = ?, url = ?, category = ?
+        UPDATE library_links SET title = ?, description = ?, url = ?, category = ?, city = ?, details = ?
         WHERE id = ?
     `);
-    const result = stmt.run(title, description, url, category, id);
+    const result = stmt.run(title, description, url, category, city || '', details || '', id);
     if (result.changes === 0) {
       throw new NotFoundException('Link not found');
     }

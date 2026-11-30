@@ -208,12 +208,20 @@ const AdminFormFields: React.FC<AdminFormFieldsProps> = ({
                     </datalist>
                 </div>
                 <div className={styles.formGroup}>
+                    <label>Город</label>
+                    <input type="text" name="city" value={formData.city || ''} onChange={handleInputChange} />
+                </div>
+                <div className={styles.formGroup}>
                     <label>URL</label>
                     <input type="url" name="url" value={formData.url || ''} onChange={handleInputChange} required />
                 </div>
                 <div className={styles.formGroup}>
-                    <label>Описание</label>
+                    <label>Краткое описание</label>
                     <textarea name="description" value={formData.description || ''} onChange={handleInputChange} rows={3}></textarea>
+                </div>
+                <div className={styles.formGroup}>
+                    <label>Подробное описание</label>
+                    <textarea name="details" value={formData.details || ''} onChange={handleInputChange} rows={5}></textarea>
                 </div>
             </>
         );

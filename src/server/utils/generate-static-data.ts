@@ -107,7 +107,9 @@ export async function generateStaticData() {
         const libraryLinks = libraryLinksStmt.all();
         const categoryStmt = db.prepare('SELECT DISTINCT category FROM library_links ORDER BY category');
         const categories = categoryStmt.all().map((cat: any) => cat.category);
-        const libraryData = { links: libraryLinks, categories: categories };
+        const cityStmt = db.prepare("SELECT DISTINCT city FROM library_links WHERE city != '' ORDER BY city");
+        const cities = cityStmt.all().map((c: any) => c.city);
+        const libraryData = { links: libraryLinks, categories, cities };
         await fs.writeFile(path.join(STATIC_DATA_DIR, 'library.json'), JSON.stringify(libraryData, null, 2));
 
         // --- Generate Graduates Data ---
