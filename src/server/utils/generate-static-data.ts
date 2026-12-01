@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs/promises';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -142,4 +142,18 @@ export async function generateStaticData() {
             db.close();
         }
     }
+}
+
+// Запуск как скрипта: `tsx src/server/utils/generate-static-data.ts` — это шаг сборки
+// (npm run build / npm run dev). Раньше здесь не было вызова, поэтому шаг был пустышкой:
+// build «проходил», а public/data/*.json не пересобирался — правки в БД (админка/скрипты)
+// до сайта не доезжали, пока их случайно не перезапишет сохранение в админке.
+// Модуль импортируют сервисы NestJS — им побочный эффект не нужен, поэтому проверяем,
+// что файл запущен напрямую.
+const isDirectRun =
+    process.argv[1] !== undefined &&
+    import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isDirectRun) {
+    await generateStaticData();
 }

@@ -77,7 +77,18 @@ function Footer({ navigation }: FooterProps) {
           <div className={styles.footerBottom}>
             <p className={styles.footerText}>© ЛОКИ им. К.Н. Игумнова, 2026. Все права защищены.</p>
             <p className={styles.footerCreator}>Разработчик: Ивашкин Александр jazzScriptDev 2026г.</p>
-            <p className={styles.footerVersion}>Версия: {import.meta.env.VITE_APP_VERSION}</p>
+            <p className={styles.footerVersion}>
+              Версия: {import.meta.env.VITE_APP_VERSION}
+              {import.meta.env.VITE_BUILD_TIME
+                ? ` · сборка ${new Date(import.meta.env.VITE_BUILD_TIME).toLocaleString('ru-RU', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}`
+                : ''}
+            </p>
             <PwaInstallButton />
           </div>
           

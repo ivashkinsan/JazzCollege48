@@ -10,8 +10,26 @@ IndexIgnore .htaccess */.??* *~ *# */HEADER */TEST */*~
 
   # 1) Единый канонический домен: http → https, www → без www.
   #    Без этого 4 варианта домена доступны одновременно и без canonical → 4 копии сайта.
+  #
+  #    ВАЖНО (01.12.2026): на хостинге TLS снимает nginx и проксирует запрос в Apache по http,
+  #    поэтому %{HTTPS} для Apache ВСЕГДА "off". Правило «RewriteCond %{HTTPS} off» из-за этого
+  #    редиректило каждый URL сам на себя → бесконечный 301 (ERR_TOO_MANY_REDIRECTS) на всех
+  #    страницах, /index.html, /data/*.json, /manifest.webmanifest; статика (.js/.css/картинки)
+  #    выживала только потому, что её nginx отдаёт с диска, не доходя до Apache.
+  #    Реальную схему клиента знаем только из X-Forwarded-Proto. Если прокси его не прислал —
+  #    редиректа не будет вовсе: отсутствие http→https лучше, чем недоступный сайт
+  #    (в этом случае включите редирект на стороне nginx в панели хостинга).
+  #    Проверка после деплоя: curl -I https://jazzcollege48.ru/index.html → 200.
+  RewriteCond %{HTTP:X-Forwarded-For} !^$
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
+
+  # 1b) Apache работает напрямую, без прокси — здесь %{HTTPS} достоверен и цикла не даёт.
+  RewriteCond %{HTTP:X-Forwarded-For} ^$
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
+
+  # 1c) www → без www. HTTP_HOST — реальный заголовок клиента, цикла не даёт.
   RewriteCond %{HTTP_HOST} ^www\.jazzcollege48\.ru$ [NC]
   RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
 
@@ -43,6 +61,12 @@ IndexIgnore .htaccess */.??* *~ *# */HEADER */TEST */*~
 
 # 6) Кэш. assets с хешем в имени — immutable (см. public/assets/.htaccess);
 #    sw.js/registerSW.js — всегда свежий; index.html и /data/*.json — короткая ревалидация.
+#
+#    ОГОВОРКА: правила ниже применяются только к тому, что доходит до Apache. На хостинге
+#    nginx отдаёт .js/.css/картинки прямо с диска (со своим Cache-Control: max-age=3888000,
+#    ~45 дней) и в Apache не заходит, поэтому Cache-Control для /sw.js отсюда НЕ действует.
+#    Для service worker'а это лечится на клиенте — регистрация с updateViaCache: 'none'
+#    (см. src/pwa.ts). Для index.html и JSON правила работают.
 <IfModule mod_headers.c>
   <FilesMatch "^(sw\.js|registerSW\.js)$">
     Header set Cache-Control "no-cache, must-revalidate"

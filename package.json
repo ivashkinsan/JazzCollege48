@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "deploy": "npm run build && node scripts/deploy.js",
+    "verify:live": "node scripts/verify-live.mjs",
     "build:server": "tsc --project tsconfig.node.json",
     "admin": "npm run build:server && node dist/server/main.js",
     "db:setup": "tsx scripts/db-setup.ts",

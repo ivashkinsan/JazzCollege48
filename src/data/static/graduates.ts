@@ -42,7 +42,7 @@ export const graduates: Graduate[] = [
       "Дирижёр, бэнд-лидер, руководитель Липецкого джазового оркестра. Лауреат международных и всероссийских конкурсов.",
     workplace: "Липецкий джазовый оркестр, Липецкий Дом музыки",
     bio: "Художественный руководитель Липецкого джазового оркестра.",
-    image: asset("/foto_nasha_gordost/Stulnev.jpg"),
+    image: asset("/vipuskniki/Stulnev.jpg"),
     isFeatured: true,
   },
   {
