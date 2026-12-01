@@ -9,7 +9,8 @@ const index = fs.readFileSync('dist/index.html', 'utf8');
 const lang = index.match(/lang="(.*?)"/)?.[1];
 console.log('index.html:', 'preload', index.includes('preload'), '| noscript', index.includes('noscript'), '| lang', lang,
   '| fetchpriority', index.includes('fetchpriority'), '| og-image', index.includes('og-image.png'),
-  '| jsonld', index.includes('application/ld+json'), '| canonical', index.includes('rel="canonical"'));
+  '| jsonld', index.includes('application/ld+json'), '| canonical', index.includes('rel="canonical"'),
+  '| sameAs', index.includes('sameAs'));
 
 const admin = fs.readFileSync('dist/admin.html', 'utf8');
 console.log('admin.html: noindex', admin.includes('noindex'));

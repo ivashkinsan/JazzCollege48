@@ -8,28 +8,26 @@ IndexIgnore .htaccess */.??* *~ *# */HEADER */TEST */*~
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1) Единый канонический домен: http → https, www → без www.
-  #    Без этого 4 варианта домена доступны одновременно и без canonical → 4 копии сайта.
+  # 1) http → https.
   #
-  #    ВАЖНО (01.12.2026): на хостинге TLS снимает nginx и проксирует запрос в Apache по http,
-  #    поэтому %{HTTPS} для Apache ВСЕГДА "off". Правило «RewriteCond %{HTTPS} off» из-за этого
-  #    редиректило каждый URL сам на себя → бесконечный 301 (ERR_TOO_MANY_REDIRECTS) на всех
-  #    страницах, /index.html, /data/*.json, /manifest.webmanifest; статика (.js/.css/картинки)
-  #    выживала только потому, что её nginx отдаёт с диска, не доходя до Apache.
-  #    Реальную схему клиента знаем только из X-Forwarded-Proto. Если прокси его не прислал —
-  #    редиректа не будет вовсе: отсутствие http→https лучше, чем недоступный сайт
-  #    (в этом случае включите редирект на стороне nginx в панели хостинга).
+  #    ПРОВЕРЕНО 02.12.2026 на этом хостинге: nginx снимает TLS и проксирует запрос
+  #    в Apache по http, при этом НЕ передаёт ни X-Forwarded-For, ни X-Forwarded-Proto.
+  #    Следствия:
+  #      • %{HTTPS} для Apache ВСЕГДА "off", поэтому правило «RewriteCond %{HTTPS} off»
+  #        редиректит каждый URL сам на себя → бесконечный 301 и полностью недоступный
+  #        сайт (страницы, /index.html, /data/*.json, .pdf, .txt, /manifest.webmanifest).
+  #        Статика (.js/.css/картинки) выживала только потому, что её nginx отдаёт
+  #        с диска, не доходя до Apache;
+  #      • определить схему клиента в .htaccess на этом хостинге НЕВОЗМОЖНО.
+  #    Поэтому http→https нужно включить на стороне nginx — в панели хостинга
+  #    («редирект с HTTP на HTTPS»). Правило ниже оставлено на случай, если хостинг
+  #    начнёт присылать X-Forwarded-Proto: тогда оно сработает и цикла не даст
+  #    (при отсутствии заголовка оно не срабатывает вообще).
   #    Проверка после деплоя: curl -I https://jazzcollege48.ru/index.html → 200.
-  RewriteCond %{HTTP:X-Forwarded-For} !^$
   RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
   RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
 
-  # 1b) Apache работает напрямую, без прокси — здесь %{HTTPS} достоверен и цикла не даёт.
-  RewriteCond %{HTTP:X-Forwarded-For} ^$
-  RewriteCond %{HTTPS} off
-  RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
-
-  # 1c) www → без www. HTTP_HOST — реальный заголовок клиента, цикла не даёт.
+  # 1b) www → без www. HTTP_HOST — реальный заголовок клиента, цикла не даёт.
   RewriteCond %{HTTP_HOST} ^www\.jazzcollege48\.ru$ [NC]
   RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
 

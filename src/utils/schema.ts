@@ -27,6 +27,8 @@ export function organizationSchema() {
     image: absUrl('/og-image.png'),
     email: collegeInfo.email,
     telephone: collegeInfo.phone,
+    // Официальный сайт колледжа — внешняя подпись идентичности организации.
+    sameAs: [`https://${collegeInfo.website}`],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Липецк',
