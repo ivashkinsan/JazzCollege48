@@ -41,7 +41,7 @@ function Contacts({ collegeInfo }: ContactsProps) {
           </div>
           <div className={styles.contactItem}>
             <span className={styles.contactIcon}>🌐</span>
-            <a href={`http://${collegeInfo.website}`} target="_blank" rel="noopener noreferrer" className={styles.contactLink}>
+            <a href={`https://${collegeInfo.website}`} target="_blank" rel="noopener noreferrer" className={styles.contactLink}>
               {collegeInfo.website}
             </a>
           </div>

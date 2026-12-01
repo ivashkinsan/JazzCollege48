@@ -488,10 +488,10 @@
     "workplace": "Липецкий джазовый оркестр, Липецкий Дом музыки",
     "image_src": "/foto_nasha_gordost/Stulnev.jpg",
     "bio": "Художественный руководитель Липецкого джазового оркестра.",
-    "is_featured": 1,
+    "is_featured": 0,
     "graduationYear": 2016,
     "image": "/foto_nasha_gordost/Stulnev.jpg",
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 1,
