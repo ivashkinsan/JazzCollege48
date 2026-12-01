@@ -74,7 +74,7 @@ function ConcertsPreview() {
                 >
                   {item.cover?.src ? (
                     <>
-                      <img src={getVersionedAssetUrl(item.cover.src)} alt={item.title} loading="lazy" />
+                      <img src={getVersionedAssetUrl(item.cover.src)} alt={item.title} width="800" height="800" loading="lazy" decoding="async" />
                       <div className={styles.coverOverlay}>
                         <span>🔍</span>
                       </div>
@@ -96,7 +96,7 @@ function ConcertsPreview() {
                             {categoryLabels[category] || category}
                         </span>
                     )}
-                    <div className={styles.concertCardDateText}>{dateStr}</div>
+                    <time className={styles.concertCardDateText} dateTime={item.date}>{dateStr}</time>
                   </div>
 
                   <h3 className={styles.concertCardTitle}>{item.title}</h3>

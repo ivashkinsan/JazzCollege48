@@ -152,6 +152,14 @@
   font-weight: 600;
 }
 
+/* Клавиатурный фокус в мобильном меню (бургер, trigger, ссылки). */
+.burgerBtn:focus-visible,
+.mobileDropdownTrigger:focus-visible,
+.mobileLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .mobileArrow {
   font-size: 0.75rem;
   transition: transform 0.3s ease;
@@ -166,6 +174,17 @@
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
+  /* Ссылки всегда в DOM: закрытое меню только скрыто (visibility),
+     поэтому краулер видит все ссылки, а скрытые ссылки не попадают в фокус. */
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.3s ease, visibility 0.3s ease;
+}
+
+.mobileDropdownMenuOpen {
+  max-height: 24rem;
+  visibility: visible;
 }
 
 .mobileDropdownMenu .mobileLink {

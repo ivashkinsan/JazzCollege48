@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import Lightbox from './Lightbox';
 import styles from './NewsPreview.module.css';
+import { clamp } from '../utils/seo';
 
 interface NewsPreviewProps {
   news: ExtendedNewsItem[];
@@ -65,7 +66,7 @@ function NewsPreview({ news }: NewsPreviewProps) {
                 >
                   {item.cover?.src ? (
                     <>
-                      <img src={item.cover.src} alt={item.title} loading="lazy" />
+                      <img src={item.cover.src} alt={item.title} width="800" height="800" loading="lazy" decoding="async" />
                       <div className={styles.coverOverlay}>
                         <span>🔍</span>
                       </div>
@@ -91,10 +92,13 @@ function NewsPreview({ news }: NewsPreviewProps) {
                         {categoryLabels[item.category] || item.category}
                       </span>
                     )}
-                    <div className={styles.newsCardDate}>{dateStr}</div>
+                    <time className={styles.newsCardDate} dateTime={item.date}>{dateStr}</time>
                   </div>
 
-                  <h3 className={styles.newsCardTitle}>{item.title}</h3>
+                  <h3 className={styles.newsCardTitle}>
+                    {/* Заголовок карточки — ссылка: единственный краулинг-путь в детальную страницу. */}
+                    <Link to={`/news/${item.slug}`} className={styles.cardTitleLink}>{item.title}</Link>
+                  </h3>
                   <div className={styles.newsCardDescription}>
                     <ReactMarkdown>
                       {item.description + (hasFullContent ? '...' : '')}
@@ -104,7 +108,7 @@ function NewsPreview({ news }: NewsPreviewProps) {
                   {/* Кнопка "Подробнее" */}
                   {hasFullContent && (
                     <Link to={`/news/${item.slug}`} className={styles.expandBtn}>
-                      Подробнее →
+                      Подробнее: {clamp(item.title, 40)}
                     </Link>
                   )}
                 </div>

@@ -4,8 +4,11 @@ import { loadNews } from '../data';
 import type { ExtendedNewsItem } from '../types/college';
 import Lightbox from '../components/Lightbox';
 import styles from './NewsPage.module.css';
-import { Helmet } from 'react-helmet-async';
 import { getVersionedAssetUrl } from '../utils/assetVersion';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { collectionPageSchema, newsArticleSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
 
 import ReactMarkdown from 'react-markdown';
 
@@ -92,9 +95,29 @@ function NewsPage() {
     });
   };
   
+  // Мета-теги + крошки: рендерим и в состоянии «Загрузка…», чтобы робот,
+  // дошедший до пустой страницы, всё равно получил title, canonical и разметку.
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Новости' }];
+  const seo = (
+    <Seo
+      title="Новости"
+      description="Все события, новости, фотоотчёты, мастер-классы и концерты эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова."
+      jsonLd={[
+        collectionPageSchema(
+          'Новости эстрадного отделения',
+          'Концерты, мастер-классы, конкурсы и все события эстрадного отделения ЛОКИ им. К.Н. Игумнова.',
+          '/news',
+          newsData.map(item => newsArticleSchema(item, item.slug ?? item.id)),
+        ),
+        breadcrumbJsonLd(crumbs, `${SITE_URL}/news`),
+      ]}
+    />
+  );
+
   if (loading) {
     return (
         <div className={styles.page}>
+            {seo}
             <section className={styles.hero}>
                 <div className="container">
                     <h1 className={styles.title}>Новости</h1>
@@ -107,12 +130,10 @@ function NewsPage() {
 
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>Новости и события - JazzCollege48</title>
-        <meta name="description" content="Все события, новости, фотоотчеты, мастер-классы и концерты эстрадного отделения Липецкого колледжа искусств." />
-      </Helmet>
+      {seo}
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Новости</h1>
           <p className={styles.subtitle}>
             Концерты, мастер-классы, конкурсы и все события
@@ -181,7 +202,7 @@ function NewsPage() {
                   <article key={item.id} className={styles.newsCard}>
                     <div className={styles.newsCardCover} onClick={() => allImages.length > 0 && openLightbox(allImages, 0)}>
                       {coverImage ? (
-                        <img src={coverImage} alt={item.title} loading="lazy" />
+                        <img src={coverImage} alt={item.title} width="1280" height="800" loading="lazy" decoding="async" />
                       ) : (
                         <div className={styles.newsCardCoverPlaceholder}>
                           <span className={styles.coverPlaceholderIcon}>📰</span>
@@ -193,7 +214,7 @@ function NewsPage() {
                     <div className={styles.newsCardContent}>
                       <div className={styles.newsCardMeta}>
                         {item.subcategory && <span className={styles.newsCardCategory}>{item.subcategory}</span>}
-                        <div className={styles.newsCardDate}>{dateStr}</div>
+                        <time className={styles.newsCardDate} dateTime={item.date}>{dateStr}</time>
                       </div>
                       <h3 className={styles.newsCardTitle}><Link to={`/news/${item.slug}`}>{item.title}</Link></h3>
                       {item.description && <div className={styles.newsCardDescription}><ReactMarkdown>{item.description + '...'}</ReactMarkdown></div>}

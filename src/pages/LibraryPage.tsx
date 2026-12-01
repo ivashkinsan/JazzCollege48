@@ -1,8 +1,10 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { LibraryLink } from '../types/college';
 import styles from './LibraryPage.module.css';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/site';
 
 function LibraryPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('Все');
@@ -72,15 +74,19 @@ function LibraryPage() {
     }, {} as Record<string, LibraryLink[]>);
   }, [links]);
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Библиотека' }];
+
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>Библиотека - JazzCollege48</title>
-        <meta name="description" content="Полезные ссылки и ресурсы по джазовому образованию: видеоуроки, ноты, теория и многое другое." />
-      </Helmet>
+      <Seo
+        title="Библиотека"
+        description="Полезные ссылки и ресурсы по джазовому образованию: видеоуроки, ноты, теория музыки, учебные материалы эстрадного отделения ЛОКИ им. К.Н. Игумнова."
+        jsonLd={[breadcrumbJsonLd(crumbs, `${SITE_URL}/library`)]}
+      />
 
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Библиотека</h1>
           <p className={styles.subtitle}>
             Полезные ссылки на образовательные ресурсы, ноты и видео

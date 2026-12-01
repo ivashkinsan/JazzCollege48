@@ -3,8 +3,11 @@ import { loadAfisha } from '../data';
 import type { AfishaItem } from '../types/college';
 import Concerts from '../components/Concerts';
 import styles from './AfishaPage.module.css'; // Assuming we'll create this CSS module
-import { Helmet } from 'react-helmet-async';
 import { searchAfisha } from '../utils/search';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { collectionPageSchema, eventSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
 
 function AfishaPage() {
   const [allAfisha, setAllAfisha] = useState<AfishaItem[]>([]);
@@ -40,21 +43,40 @@ function AfishaPage() {
     setSearchQuery(event.target.value);
   };
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Афиша' }];
+  const seo = (
+    <Seo
+      title="Афиша"
+      description="Предстоящие и прошедшие концерты, мастер-классы и события эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова."
+      jsonLd={[
+        collectionPageSchema(
+          'Афиша эстрадного отделения',
+          'Концерты, джем-сейшены и мастер-классы студенческого джазового оркестра ЛОКИ им. К.Н. Игумнова.',
+          '/afisha',
+          allAfisha.map(item => eventSchema(item)),
+        ),
+        breadcrumbJsonLd(crumbs, `${SITE_URL}/afisha`),
+      ]}
+    />
+  );
+
   if (loading) {
-    return <div className="container">Загрузка афиш...</div>;
+    return (
+      <div className={styles.page}>
+        {seo}
+        <div className="container">Загрузка афиш...</div>
+      </div>
+    );
   }
 
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>Афиша мероприятий - JazzCollege48</title>
-        <meta name="description" content="Полный список предстоящих и прошедших концертов, мастер-классов и событий эстрадного отделения Липецкого колледжа искусств." />
-      </Helmet>
-      
+      {seo}
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <p className={styles.subtitle}>Афиша</p>
-          <h2 className={styles.title}>Анонсы концертов и мероприятий</h2>
+          <h1 className={styles.title}>Анонсы концертов и мероприятий</h1>
         </div>
       </section>
 

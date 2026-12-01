@@ -177,34 +177,34 @@
   },
   {
     "albumId": "vesna-prishla-v-ritme-dzhaza-2026",
-    "albumTitle": "🎶 Весна пришла в ритме джаза! 🎶",
+    "albumTitle": "Весна пришла в ритме джаза!",
     "albumDate": "2026-03-06",
     "albumCategory": "мастер-классы",
     "photos": [
       {
         "id": "vesna_prishla_v_ritme_dzhaza_2026_01",
         "src": "/media/2026/2026-03-06-vesna-v-ritme-dzhaza/cover.jpg",
-        "title": "🎶 Весна пришла в ритме джаза! 🎶"
+        "title": "Весна пришла в ритме джаза!"
       },
       {
         "id": "vesna_prishla_v_ritme_dzhaza_2026_02",
         "src": "/media/2026/2026-03-06-vesna-v-ritme-dzhaza/gallery-1.jpg",
-        "title": "🎶 Весна пришла в ритме джаза! 🎶"
+        "title": "Весна пришла в ритме джаза!"
       },
       {
         "id": "vesna_prishla_v_ritme_dzhaza_2026_03",
         "src": "/media/2026/2026-03-06-vesna-v-ritme-dzhaza/gallery-2.jpg",
-        "title": "🎶 Весна пришла в ритме джаза! 🎶"
+        "title": "Весна пришла в ритме джаза!"
       },
       {
         "id": "vesna_prishla_v_ritme_dzhaza_2026_04",
         "src": "/media/2026/2026-03-06-vesna-v-ritme-dzhaza/gallery-3.jpg",
-        "title": "🎶 Весна пришла в ритме джаза! 🎶"
+        "title": "Весна пришла в ритме джаза!"
       },
       {
         "id": "vesna_prishla_v_ritme_dzhaza_2026_05",
         "src": "/media/2026/2026-03-06-vesna-v-ritme-dzhaza/gallery-4.jpg",
-        "title": "🎶 Весна пришла в ритме джаза! 🎶"
+        "title": "Весна пришла в ритме джаза!"
       }
     ]
   },
@@ -246,24 +246,24 @@
   },
   {
     "albumId": "pozdravlyaem-pobediteley-2026",
-    "albumTitle": "✨ Поздравляем победителей ✨",
+    "albumTitle": "Поздравляем победителей",
     "albumDate": "2026-03-23",
     "albumCategory": "конкурсы",
     "photos": [
       {
         "id": "pozdravlyaem_pobediteley_2026_01",
         "src": "/media/2026/2026-03-23-pozdravlyaem-pobediteley/cover.jpg",
-        "title": "✨ Поздравляем победителей ✨"
+        "title": "Поздравляем победителей"
       },
       {
         "id": "pozdravlyaem_pobediteley_2026_02",
         "src": "/media/2026/2026-03-23-pozdravlyaem-pobediteley/gallery-1.jpg",
-        "title": "✨ Поздравляем победителей ✨"
+        "title": "Поздравляем победителей"
       },
       {
         "id": "pozdravlyaem_pobediteley_2026_03",
         "src": "/media/2026/2026-03-23-pozdravlyaem-pobediteley/gallery-2.jpg",
-        "title": "✨ Поздравляем победителей ✨"
+        "title": "Поздравляем победителей"
       }
     ]
   },

@@ -5,6 +5,7 @@ export const navigation: NavigationEntry[] = [
   {
     id: "department",
     label: "Отделение",
+    href: "/orchestra",
     items: [
       { id: "specialties", label: "Специальности", href: "#specialties" },
       { id: "teachers", label: "Преподаватели", href: "#teachers" },

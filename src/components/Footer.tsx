@@ -48,7 +48,7 @@ function Footer({ navigation }: FooterProps) {
             </div>
           </Link>
 
-          <nav className={styles.footerNav}>
+          <nav className={styles.footerNav} aria-label="Навигация в подвале">
             {flatLinks.map((item) => {
               const isAnchor = item.href.startsWith('#');
               const href = isAnchor && !isHomePage ? `/${item.href}` : item.href;

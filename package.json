@@ -4,8 +4,8 @@
   "version": "0.0.9",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/server/utils/generate-static-data.ts && vite",
-    "build": "tsc --build tsconfig.node.json && tsx src/server/utils/generate-static-data.ts && tsc && vite build",
+    "dev": "tsx src/server/utils/generate-static-data.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-og-image.ts && vite",
+    "build": "tsc --build tsconfig.node.json && tsx src/server/utils/generate-static-data.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-og-image.ts && tsc && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",

@@ -75,6 +75,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     status: null,
     isSubmitting: false,
     selectedFiles: new Map(),
+    libraryCategories: [],
 
     setFormData: (updater) => set(state => ({
         formData: typeof updater === 'function' ? updater(state.formData) : updater,

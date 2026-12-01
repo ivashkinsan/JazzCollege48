@@ -5,6 +5,10 @@ import { loadVideos } from '../data/videosLoader';
 import styles from './VideosPage.module.css';
 import VideoCard from '../components/VideoCard';
 import YearFilter from '../components/YearFilter';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { collectionPageSchema, videoSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
 
 // Helper to get unique years from video items
 const getUniqueYears = (items: Video[]): number[] => {
@@ -53,10 +57,26 @@ function VideosPage() {
     }, 100);
   }, [selectedYear]);
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Видео' }];
+
   return (
     <div className={styles.page}>
+      <Seo
+        title="Видео выступлений оркестра"
+        description="Концерты, фестивали, мастер-классы и студийные записи студенческого джазового оркестра Липецкого областного колледжа искусств им. К.Н. Игумнова."
+        jsonLd={[
+          collectionPageSchema(
+            'Видео эстрадного отделения',
+            'Концерты, фестивали и студийные записи студенческого джазового оркестра ЛОКИ им. К.Н. Игумнова.',
+            '/videos',
+            videos.map(video => videoSchema(video)),
+          ),
+          breadcrumbJsonLd(crumbs, `${SITE_URL}/videos`),
+        ]}
+      />
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Видео</h1>
           <p className={styles.subtitle}>
             Видеозаписи концертов, мастер-классов и мероприятий эстрадного отделения

@@ -4,6 +4,10 @@ import type { Graduate } from '../types/college';
 import { asset } from '../utils/asset';
 import styles from './GraduatesPage.module.css';
 import { Link } from 'react-router-dom';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { collectionPageSchema, graduateSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
 
 // Группировка выпускников по пятилетиям
 const groupByFiveYears = (graduatesList: Graduate[]) => {
@@ -74,10 +78,26 @@ function GraduatesPage() {
   const graduatesToDisplay = activeDecade === 'Все' ? graduatesList : groupedGraduates[activeDecade];
   const isEmpty = !graduatesToDisplay || graduatesToDisplay.length === 0;
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Выпускники' }];
+
   return (
     <div className={styles.page}>
+      <Seo
+        title="Выпускники эстрадного отделения"
+        description="Выпускники эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова с 1981 года: музыканты, артисты и педагоги, работающие в ведущих коллективах страны."
+        jsonLd={[
+          collectionPageSchema(
+            'Выпускники эстрадного отделения',
+            'Выпускники эстрадного отделения ЛОКИ им. К.Н. Игумнова с 1981 года — музыканты, артисты и педагоги.',
+            '/graduates',
+            graduatesList.map(graduate => graduateSchema(graduate)),
+          ),
+          breadcrumbJsonLd(crumbs, `${SITE_URL}/graduates`),
+        ]}
+      />
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Выпускники эстрадного отделения</h1>
           <p className={styles.subtitle}>
             С 1981 года наше отделение выпустило более 1000 профессиональных музыкантов, 
@@ -116,6 +136,10 @@ function GraduatesPage() {
                     src={graduate.image || asset('/foto/graduates/default.jpg')}
                     alt={graduate.name}
                     className={styles.image}
+                    width="1200"
+                    height="1500"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className={styles.year}>{graduate.graduationYear}</div>
                   {graduate.isFeatured && (

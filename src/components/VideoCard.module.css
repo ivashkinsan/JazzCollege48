@@ -80,3 +80,14 @@
   font-size: 0.75rem;
   text-transform: uppercase;
 }
+
+/* Состояние «видео не загрузилось»: стиль в модуле CSS, а не инлайн. */
+.videoCardFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: var(--spacing-lg);
+  text-align: center;
+  color: var(--color-text-danger);
+}

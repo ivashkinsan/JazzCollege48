@@ -13,6 +13,14 @@ const STATIC_DATA_DIR = path.resolve(process.cwd(), 'public/data');
 
 console.log('🚀 Generating static data...');
 
+// Заголовки без декоративных эмодзи: title уходит в h1, meta и схемы,
+// где эмодзи режут текст краулеру и снижают читаемость сниппета.
+const stripEmoji = (text: string | null | undefined) =>
+    text ? text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s{2,}/g, ' ').trim() : text;
+
+// В базе часть пустых полей записана строкой "null" — приводим к настоящему null.
+const cleanNull = (value: any) => (value === 'null' ? null : value);
+
 export async function generateStaticData() {
     let db: Database.Database | null = null;
     try {
@@ -24,7 +32,7 @@ export async function generateStaticData() {
         // --- Helper functions to extract data ---
         const getGalleryImages = (contentId: number) => {
             const galleryStmt = db!.prepare('SELECT src, title FROM gallery_images WHERE content_id = ?');
-            return galleryStmt.all(contentId);
+            return galleryStmt.all(contentId).map((photo: any) => ({ src: photo.src, title: stripEmoji(photo.title) }));
         };
 
         const getPhotoalbumPhotos = (albumId: number) => {
@@ -42,7 +50,7 @@ export async function generateStaticData() {
         const newsData = rawContent.map((item: any) => {
             // Logic for gallery images remains the same, as it's fetched by content_id
             const ownPhotos = getGalleryImages(item.id);
-            const albumPhotos = item.linked_photoalbum_id ? getGalleryImages(item.linked_photoalbum_id) : [];
+            const albumPhotos = cleanNull(item.linked_photoalbum_id) ? getGalleryImages(item.linked_photoalbum_id) : [];
             
             const combinedGallery = [...ownPhotos, ...albumPhotos];
             const uniqueGallery = Array.from(new Map(combinedGallery.map((p: any) => [p.src, p])).values());
@@ -51,9 +59,9 @@ export async function generateStaticData() {
             return {
                 id: item.id.toString(),
                 slug: item.slug,
-                title: item.title,
+                title: stripEmoji(item.title),
                 date: item.date,
-                description: item.body?.slice(0, 250).replace(/[#*_~`]/g, '').trim() || '',
+                description: stripEmoji(item.body?.slice(0, 250).replace(/[#*_~`]/g, '').trim()) || '',
                 content: item.body,
                 category: item.category,
                 // Ensure photo albums also get a proper cover image from their gallery if cover_image_src is missing
@@ -61,7 +69,7 @@ export async function generateStaticData() {
                     ? { src: item.cover_image_src, title: item.title } 
                     : (uniqueGallery.length > 0 ? { src: uniqueGallery[0].src, title: item.title } : undefined),
                 gallery: uniqueGallery,
-                linked_photoalbum_id: item.linked_photoalbum_id,
+                linked_photoalbum_id: cleanNull(item.linked_photoalbum_id),
                 // Add subcategory for filtering on the frontend
                 subcategory: item.subcategory 
             };
@@ -74,15 +82,15 @@ export async function generateStaticData() {
         const afishaData = rawAfisha.map((item: any) => ({
             id: item.id.toString(),
             slug: item.slug,
-            title: item.title,
+            title: stripEmoji(item.title),
             date: item.date,
-            time: item.time,
-            venue: item.venue,
+            time: item.time === 'null' ? null : item.time,
+            venue: item.venue === 'null' ? null : item.venue,
             content: item.body,
             category: item.category,
             cover: item.cover_image_src ? { src: item.cover_image_src, title: item.title } : undefined,
             gallery: getGalleryImages(item.id),
-            linked_photoalbum_id: item.linked_photoalbum_id
+            linked_photoalbum_id: cleanNull(item.linked_photoalbum_id)
         }));
         await fs.writeFile(path.join(STATIC_DATA_DIR, 'afisha.json'), JSON.stringify(afishaData, null, 2));
 
@@ -90,6 +98,7 @@ export async function generateStaticData() {
         const achievementsStmt = db.prepare('SELECT * FROM achievements ORDER BY date DESC');
         const achievementsData = achievementsStmt.all().map((item: any) => ({
             ...item,
+            title: stripEmoji(item.title),
             image: item.image_src // Adapt to frontend expectation
         }));
         await fs.writeFile(path.join(STATIC_DATA_DIR, 'achievements.json'), JSON.stringify(achievementsData, null, 2));
@@ -98,6 +107,7 @@ export async function generateStaticData() {
         const videosStmt = db.prepare('SELECT * FROM videos ORDER BY date DESC');
         const videosData = videosStmt.all().map((item: any) => ({
             ...item,
+            title: stripEmoji(item.title),
             videoUrl: item.video_url // Adapt to frontend expectation
         }));
         await fs.writeFile(path.join(STATIC_DATA_DIR, 'videos.json'), JSON.stringify(videosData, null, 2));

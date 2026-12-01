@@ -27,6 +27,10 @@ function Graduates({ graduates }: GraduatesProps) {
                   src={graduate.image || asset('/foto/graduates/default.jpg')}
                   alt={graduate.name}
                   className={styles.featuredImage}
+                  width="1200"
+                  height="1600"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className={styles.yearBadge}>
                   Выпуск {graduate.graduationYear}

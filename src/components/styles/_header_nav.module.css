@@ -118,6 +118,14 @@
   background: rgba(99, 102, 241, 0.06);
 }
 
+/* Клавиатурный фокус (Tab): обводка есть у trigger и пунктов меню. */
+.dropdownTrigger:focus-visible,
+.headerNavLink:focus-visible,
+.dropdownLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .dropdownTriggerActive {
   color: var(--color-accent) !important;
   font-weight: 600;

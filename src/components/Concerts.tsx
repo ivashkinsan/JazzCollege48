@@ -50,7 +50,7 @@ function Concerts({ concerts }: ConcertsProps) {
               >
                 {concert.cover?.src ? (
                   <>
-                    <img src={concert.cover.src} alt={concert.title} loading="lazy" />
+                    <img src={concert.cover.src} alt={concert.title} width="800" height="800" loading="lazy" decoding="async" />
                     <div className={styles.coverOverlay}>
                       <span>🔍</span>
                     </div>
@@ -71,7 +71,7 @@ function Concerts({ concerts }: ConcertsProps) {
                           {categoryLabels[category] || category}
                       </span>
                   )}
-                  <div className={styles.concertCardDateText}>{dateStr}</div>
+                  <time className={styles.concertCardDateText} dateTime={concert.date}>{dateStr}</time>
                 </div>
 
                 <h3 className={styles.concertCardTitle}>{concert.title}</h3>

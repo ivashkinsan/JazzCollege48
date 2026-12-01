@@ -18,18 +18,18 @@ import Admission from './components/Admission';
 import Contacts from './components/Contacts';
 import GraduatesPage from './pages/GraduatesPage';
 import VideosPage from './pages/VideosPage';
-import VideosPage2 from './pages/VideosPage2';
 import DaiPage from './pages/DaiPage';
-import DepartmentPage from './pages/DepartmentPage';
 import NewsDetailPage from './pages/NewsDetailPage';
 import NewsPage from './pages/NewsPage';
 import AfishaPage from './pages/AfishaPage';
 import LibraryPage from './pages/LibraryPage';
 import AchievementsPage from './pages/AchievementsPage';
 import OrchestraPage from './pages/OrchestraPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ScrollToHash from './components/ScrollToHash';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollToNext from './components/ScrollToNext';
+import { Seo } from './components/Seo';
 
 const baseName = import.meta.env.BASE_URL;
 
@@ -62,6 +62,13 @@ function HomePage() {
 
   return (
     <>
+      {/* Мета-теги рендерим первыми: робот, дошедший до HTML до загрузки данных,
+          должен увидеть title/description, а не пустую страницу. */}
+      <Seo
+        titleRaw="Эстрадный джаз в Липецке — ЛОКИ им. К.Н. Игумнова"
+        title="Эстрадное отделение"
+        description="Эстрадное отделение Липецкого областного колледжа искусств им. К.Н. Игумнова: обучение джазу и эстрадной музыке, студенческий джазовый оркестр, концерты, преподаватели, поступление."
+      />
       <Hero />
       <About department={estradaDepartment} />
       <Specialties department={estradaDepartment} />
@@ -90,12 +97,13 @@ function App() {
             <Route path="/afisha" element={<AfishaPage />} />
             <Route path="/graduates" element={<GraduatesPage />} />
             <Route path="/dai" element={<DaiPage />} />
-            <Route path="/department" element={<DepartmentPage />} />
             <Route path="/videos" element={<VideosPage />} />
-            <Route path="/videos2" element={<VideosPage2 />} />
             <Route path="/library" element={<LibraryPage />} />
             <Route path="/achievements" element={<AchievementsPage />} />
             <Route path="/orchestra" element={<OrchestraPage />} />
+            {/* 301 на /videos и /orchestra лежит в public/.htaccess; сюда попадают
+                только опечатки и удалённые адреса → честная 404, а не soft-404. */}
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer navigation={navigation} />

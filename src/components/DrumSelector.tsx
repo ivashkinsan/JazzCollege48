@@ -82,13 +82,51 @@ const DrumSelector: React.FC<DrumSelectorProps> = ({ options, value, onChange, l
     }, SCROLL_DEBOUNCE_DELAY);
   }, [highlightedIndex, options, value, onChange]);
 
+  // Клавиатура: ↑/↓/Home/End двигают значение (колесо и свайп остаются).
+  const moveTo = useCallback((index: number) => {
+    const list = listRef.current;
+    const target = Math.max(0, Math.min(options.length - 1, index));
+    setHighlightedIndex(target);
+    if (list) {
+      list.scrollTo({ top: target * ITEM_HEIGHT, behavior: 'smooth' });
+    }
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+    scrollTimeoutRef.current = setTimeout(() => {
+      const newValue = options[target];
+      if (newValue !== undefined && newValue !== value) {
+        onChange(newValue);
+      }
+    }, SCROLL_DEBOUNCE_DELAY);
+  }, [options, value, onChange]);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      moveTo(highlightedIndex + (event.key === 'ArrowUp' ? -1 : 1));
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      moveTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      moveTo(options.length - 1);
+    }
+  };
+
   return (
     <div className={styles.selectorContainer}>
       <span className={styles.selectorLabel}>{label}</span>
       <div className={styles.drum}>
+        {/* listbox: значение меняется и с клавиатуры (↑/↓/Home/End), не только колесом. */}
         <ul
           ref={listRef}
           className={styles.drumList}
+          role="listbox"
+          tabIndex={0}
+          aria-label={label}
+          aria-live="polite"
+          onKeyDown={handleKeyDown}
           onWheel={handleWheel}
           onScroll={handleScroll}
         >
@@ -96,6 +134,8 @@ const DrumSelector: React.FC<DrumSelectorProps> = ({ options, value, onChange, l
           {options.map((option, index) => (
             <li
               key={`${label}-${option}`}
+              role="option"
+              aria-selected={index === highlightedIndex}
               className={`${styles.drumItem} ${index === highlightedIndex ? styles.isCentered : ''}`}
             >
               {option}

@@ -87,6 +87,8 @@ export interface NavigationItem {
 export interface NavigationDropdown {
     id: string;
     label: string;
+    /** Родительская ссылка: пункт сам ведёт на страницу (для краулера и клика). */
+    href?: string;
     items: NavigationItem[];
 }
 export type NavigationEntry = NavigationItem | NavigationDropdown;

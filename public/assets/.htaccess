@@ -1,0 +1,10 @@
+# public/assets/.htaccess → dist/assets/.htaccess
+# Vite кладёт сюда только файлы с хешем в имени (index-3f9a2c1b.js),
+# содержимое никогда не меняется при том же имени → кэш на год, immutable.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

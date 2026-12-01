@@ -1,5 +1,80 @@
+# public/.htaccess → dist/.htaccess
+# Shared hosting (Apache). Все правила обёрнуты в <IfModule> — если модуля нет,
+# файл не вызывает ошибку 500.
+
 Options -MultiViews
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [QSA,L]
+IndexIgnore .htaccess */.??* *~ *# */HEADER */TEST */*~
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Единый канонический домен: http → https, www → без www.
+  #    Без этого 4 варианта домена доступны одновременно и без canonical → 4 копии сайта.
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.jazzcollege48\.ru$ [NC]
+  RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]
+
+  # 2) Слэш на конце: /news/slug/ → /news/slug (для Яндекса это разные URL = дубли).
+  #    Директории (папки /media/…) пропускаем, иначе Apache DirectorySlash вернёт слэш → цикл.
+  RewriteCond %{REQUEST_METHOD} GET
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+  RewriteRule ^ https://jazzcollege48.ru/%1 [R=301,L]
+
+  # 3) Маршруты-дубли → 301.
+  #    /videos2 — вторая копия /videos ( VideosPage2 ); /department — 2 строки контента,
+  #    единственный смысл — ссылка на оркестр.
+  RewriteRule ^videos2/?$ https://jazzcollege48.ru/videos [R=301,L]
+  RewriteRule ^department/?$ https://jazzcollege48.ru/orchestra [R=301,L]
+
+  # 4) Честный 404 для отсутствующих файлов (по расширению), а не index.html с кодом 200.
+  #    Сейчас favicon/og-image/битые картинки из /media/ отдают HTML главной → массовый soft-404.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} \.(jpg|jpeg|png|webp|gif|svg|ico|css|js|json|woff2?|ttf|otf)$ [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # 5) SPA-фолбэк только для путей-страниц.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [QSA,L]
+</IfModule>
+
+# 6) Кэш. assets с хешем в имени — immutable (см. public/assets/.htaccess);
+#    sw.js/registerSW.js — всегда свежий; index.html и /data/*.json — короткая ревалидация.
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|registerSW\.js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # 7) Служебные файлы и JSON-копии контента не индексируем (надёжнее всего Disallow
+  #    в robots.txt, здесь — второй слой).
+  <FilesMatch "^(sw\.js|registerSW\.js|workbox-.*\.js)$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+  # index.html и JSON пересобираются при деплое — короткий кэш
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 5 minutes"
+</IfModule>
+
+# 8) Сжатие (дефолты хостинга часто выключены → LCP и CWV зависят от него).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml application/xml
+</IfModule>
+# Если на хостинге есть mod_brotli — раскомментировать:
+# <IfModule mod_brotli.c>
+#   AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml
+# </IfModule>

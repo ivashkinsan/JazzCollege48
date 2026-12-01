@@ -1,0 +1,18 @@
+# robots.txt для jazzcollege48.ru
+# Генерируется/лежит в public/ → попадает в dist/ при сборке.
+# ВАЖНО: scripts/deploy.js делает clearWorkingDir(), поэтому файл обязан быть в dist/.
+
+User-Agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /data/
+Disallow: /sw.js
+Disallow: /registerSW.js
+Disallow: /workbox-
+Disallow: /server/
+
+# /assets/ не блокируем — Googlebot и YandexBot должны рендерить CSS/JS.
+
+Sitemap: https://jazzcollege48.ru/sitemap.xml
+Host: jazzcollege48.ru

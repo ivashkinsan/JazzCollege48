@@ -21,20 +21,29 @@ const AchievementCard: React.FC<AchievementCardProps> = ({ achievement, index, o
 
   return (
     <article className={styles.achievementCard}>
+      {/* Ссылка на полномерное фото: краулер и Яндекс.Картинки видят оригинал,
+          лайтбокс — усиление, а не замена ссылке. */}
       {achievement.image ? (
-        <div 
+        <a
+          href={achievement.image}
           className={styles.achievementCardImageWrapper}
-          onClick={handleImageClick}
+          onClick={(event) => {
+            event.preventDefault();
+            handleImageClick();
+          }}
         >
           <img 
             src={getVersionedAssetUrl(achievement.image)} 
             alt={achievement.title} 
             className={styles.achievementCardImage} 
+            width="1000"
+            height="1414"
             loading="lazy"
+            decoding="async"
           />
           <div className={styles.overlay}><span>🔍</span></div>
           <span className={styles.achievementCardPlace}>{achievement.place}</span>
-        </div>
+        </a>
       ) : (
         <div className={styles.achievementCardPlaceholder}>
           <span className={styles.achievementCardIcon}>🏆</span>
@@ -49,7 +58,7 @@ const AchievementCard: React.FC<AchievementCardProps> = ({ achievement, index, o
         <p className={styles.achievementCardCompetition}>{achievement.competition}</p>
         <div className={styles.achievementCardMeta}>
           <span className={styles.achievementCardMetaPlace}>{achievement.place}</span>
-          <span className={styles.achievementCardDate}>{dateStr}</span>
+          <time className={styles.achievementCardDate} dateTime={achievement.date}>{dateStr}</time>
         </div>
       </div>
     </article>

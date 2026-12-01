@@ -6,11 +6,15 @@ interface LightboxProps {
   initialIndex: number;
   isOpen: boolean;
   onClose: () => void;
+  /** Подпись галереи для доступного имени окна (например, название новости). */
+  title?: string;
 }
 
-function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
+function Lightbox({ images, initialIndex, isOpen, onClose, title }: LightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
   
   // State for swipe gestures
   const [touchStart, setTouchStart] = useState(0);
@@ -41,9 +45,14 @@ function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
 
     document.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
+    // Фокус в окно — чтобы screen reader и клавиатура попали внутрь, а не остались за ним;
+    // при закрытии возвращаем фокус на элемент, который открыл лайтбокс.
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      restoreFocusRef.current?.focus();
     };
   }, [isOpen, goPrev, goNext, onClose]);
 
@@ -91,10 +100,18 @@ function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
   if (!isOpen || images.length === 0) return null;
 
   return (
-    <div className={styles.lightbox} onClick={onClose}>
+    <div
+      className={styles.lightbox}
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title ? `Галерея: ${title}` : 'Галерея фотографий'}
+      tabIndex={-1}
+      onClick={onClose}
+    >
       <div className={styles.lightboxContent}>
         {/* Закрыть */}
-        <button className={styles.closeBtn} onClick={onClose}>✕</button>
+        <button className={styles.closeBtn} onClick={onClose} aria-label="Закрыть галерею">✕</button>
 
         {/* Изображение — клик по фото НЕ закрывает */}
         <div 
@@ -106,8 +123,12 @@ function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
         >
           <img
             src={images[currentIndex]}
-            alt={`Фото ${currentIndex + 1}`}
+            alt={title ? `${title} — фото ${currentIndex + 1} из ${images.length}` : `Фото ${currentIndex + 1} из ${images.length}`}
             className={styles.image}
+            width={900}
+            height={600}
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -121,19 +142,30 @@ function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
         {/* Навигация + Миниатюры */}
         {images.length > 1 && (
           <div className={styles.navBar} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.navBtn} onClick={goPrev}>‹</button>
+            <button className={styles.navBtn} onClick={goPrev} aria-label="Предыдущее фото">‹</button>
             <div className={styles.thumbnails} ref={thumbnailsRef}>
               {images.map((img, idx) => (
-                <img
+                <button
                   key={idx}
-                  src={img}
-                  alt={`Миниатюра ${idx + 1}`}
-                  className={`${styles.thumbnail} ${idx === currentIndex ? styles.thumbnailActive : ''}`}
+                  type="button"
+                  className={styles.thumbBtn}
                   onClick={() => setCurrentIndex(idx)}
-                />
+                  aria-label={`Фото ${idx + 1} из ${images.length}`}
+                  aria-current={idx === currentIndex ? 'true' : undefined}
+                >
+                  <img
+                    src={img}
+                    alt=""
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                    className={`${styles.thumbnail} ${idx === currentIndex ? styles.thumbnailActive : ''}`}
+                  />
+                </button>
               ))}
             </div>
-            <button className={styles.navBtn} onClick={goNext}>›</button>
+            <button className={styles.navBtn} onClick={goNext} aria-label="Следующее фото">›</button>
           </div>
         )}
       </div>

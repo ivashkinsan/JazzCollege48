@@ -57,7 +57,7 @@ function Specialties({ department }: SpecialtiesProps) {
           <div className={styles.instrumentsGrid}>
             {department.instruments.map((instrument, index) => (
               <div key={index} className={styles.instrumentCard}>
-                <img src={instrument.image} alt={instrument.name} className={styles.instrumentCardImage} loading="lazy" />
+                <img src={instrument.image} alt={instrument.name} className={styles.instrumentCardImage} width="1280" height="720" loading="lazy" decoding="async" />
                 <h4 className={styles.instrumentCardName}>{instrument.name}</h4>
               </div>
             ))}

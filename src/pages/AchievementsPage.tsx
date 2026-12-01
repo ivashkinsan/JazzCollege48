@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import type { Achievement } from '../types/college';
@@ -6,6 +5,10 @@ import Achievements from '../components/Achievements';
 import YearFilter from '../components/YearFilter';
 import styles from './AchievementsPage.module.css';
 import { loadAchievements } from '../data/achievementsLoader';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { collectionPageSchema, achievementSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
 
 // Helper to get unique years from achievement items
 const getUniqueYears = (items: Achievement[]): number[] => {
@@ -55,15 +58,27 @@ function AchievementsPage() {
     }, 100);
   }, [selectedYear]);
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Достижения' }];
+
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>Наши достижения - JazzCollege48</title>
-        <meta name="description" content="Достижения студентов и преподавателей эстрадного отделения: лауреаты конкурсов, победители фестивалей." />
-      </Helmet>
+      <Seo
+        title="Наши достижения"
+        description="Достижения студентов и преподавателей эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова: лауреаты конкурсов и победители фестивалей."
+        jsonLd={[
+          collectionPageSchema(
+            'Достижения эстрадного отделения',
+            'Лауреаты конкурсов и победители фестивалей — студенты и преподаватели эстрадного отделения ЛОКИ им. К.Н. Игумнова.',
+            '/achievements',
+            achievementsData.map(item => achievementSchema(item)),
+          ),
+          breadcrumbJsonLd(crumbs, `${SITE_URL}/achievements`),
+        ]}
+      />
 
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Наши достижения</h1>
           <p className={styles.subtitle}>Победы на конкурсах и фестивалях</p>
         </div>

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
 import styles from './OrchestraPage.module.css';
 import Lightbox from '../components/Lightbox';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { SITE_URL } from '../constants/site';
 
 interface OrchestraData {
   title: string;
@@ -44,25 +46,46 @@ function OrchestraPage() {
     setLightboxOpen(true);
   };
 
+  const crumbs = [{ name: 'Главная', to: '/' }, { name: 'Оркестр' }];
+
   if (loading) {
-    return <div className={styles.loading}>Загрузка...</div>;
+    return (
+      <div className={styles.loading}>
+        <Seo
+          title="Эстрадный оркестр"
+          description="Студенческий эстрадный оркестр Липецкого областного колледжа искусств им. К.Н. Игумнова."
+        />
+        Загрузка...
+      </div>
+    );
   }
 
   if (!data) {
-    return <div className={styles.error}>Не удалось загрузить информацию об оркестре.</div>;
+    return (
+      <div className={styles.error}>
+        <Seo
+          title="Эстрадный оркестр"
+          description="Студенческий эстрадный оркестр Липецкого областного колледжа искусств им. К.Н. Игумнова."
+          noindex
+        />
+        Не удалось загрузить информацию об оркестре.
+      </div>
+    );
   }
 
   const galleryImageUrls = data.gallery.map(p => p.src);
 
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>{data.title} - JazzCollege48</title>
-        <meta name="description" content={data.description.substring(0, 160)} />
-      </Helmet>
+      <Seo
+        title={data.title}
+        description={data.description}
+        jsonLd={[breadcrumbJsonLd(crumbs, `${SITE_URL}/orchestra`)]}
+      />
 
       <section className={styles.hero}>
         <div className="container">
+          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>{data.title}</h1>
         </div>
       </section>
@@ -81,7 +104,7 @@ function OrchestraPage() {
                 className={styles.galleryItem}
                 onClick={() => openLightbox(galleryImageUrls, index)}
               >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <img src={photo.src} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={styles.overlay}><span>🔍</span></div>
               </div>
             ))}

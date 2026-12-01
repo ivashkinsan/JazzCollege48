@@ -3,11 +3,17 @@ import styles from './Hero.module.css';
 
 function Hero() {
   return (
-    <section
-      id="hero"
-      className={styles.hero}
-      style={{ backgroundImage: `url(${asset('/foto/Full.png')})` }}
-    >
+    <section id="hero" className={styles.hero}>
+      {/* Первый экран: картинка как &lt;img&gt; с высоким приоритетом (LCP), а не CSS-фон. */}
+      <img
+        className={styles.heroImage}
+        src={asset('/foto/Full.png')}
+        alt="Концертный зал Липецкого областного колледжа искусств им. К.Н. Игумнова"
+        width="1664"
+        height="928"
+        fetchPriority="high"
+        decoding="async"
+      />
       <div className={styles.heroContent}>
         {/* <p className={styles.heroLogoText}>
           <span className={styles.heroLogoTitle}>эстрадно-джазовое отделение</span>

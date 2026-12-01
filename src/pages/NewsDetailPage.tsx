@@ -4,8 +4,12 @@ import { loadNews } from '../data';
 import type { ExtendedNewsItem } from '../types/college';
 import Lightbox from '../components/Lightbox';
 import styles from './NewsDetailPage.module.css';
-import { Helmet } from 'react-helmet-async';
 import { getVersionedAssetUrl } from '../utils/assetVersion';
+import { Seo } from '../components/Seo';
+import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { newsArticleSchema } from '../utils/schema';
+import { SITE_URL } from '../constants/site';
+import { plainText } from '../utils/seo';
 
 import ReactMarkdown from 'react-markdown';
 
@@ -43,58 +47,108 @@ function NewsDetailPage() {
   };
 
   if (loading) {
-    return <div className={styles.status}>Загрузка...</div>;
+    return (
+      <div className={styles.status}>
+        <Seo
+          title="Новость"
+          description="Материал эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова."
+        />
+        Загрузка...
+      </div>
+    );
   }
 
   if (error || !item) {
-    return <div className={styles.status}>Новость не найдена.</div>;
+    return (
+      <div className={styles.status}>
+        {/* Удалённая или опечатанная новость: страницу не индексируем,
+            ссылку на раздел отдаём и человеку, и краулеру. */}
+        <Seo
+          title="Новость не найдена"
+          titleRaw="Новость не найдена | ЛОКИ им. К.Н. Игумнова"
+          description="Страница новости недоступна. Все события эстрадного отделения — в разделе «Новости»."
+          noindex
+        />
+        Новость не найдена.{' '}
+        <Link to="/news">Перейти ко всем новостям</Link>
+      </div>
+    );
   }
 
   const allImages = Array.from(new Set(item.gallery?.map(p => p.src) || [])).filter(Boolean).map(img => getVersionedAssetUrl(img as string));
   const coverImage = item.cover?.src ? getVersionedAssetUrl(item.cover.src) : allImages[0];
   const dateStr = new Date(item.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-  const pageUrl = `https://jazzcollege48.ru/news/${item.slug}`;
-  const imageUrl = coverImage ? `https://jazzcollege48.ru${coverImage}` : 'https://jazzcollege48.ru/og-image.png';
+  const pageUrl = `${SITE_URL}/news/${item.slug}`;
+  // У 2 новостей description пустой («»): meta не должна быть пустой, берём первые строки текста.
+  const metaDescription =
+    item.description?.trim() ||
+    plainText(item.content) ||
+    'Материал эстрадного отделения Липецкого областного колледжа искусств им. К.Н. Игумнова.';
+  const crumbs = [
+    { name: 'Главная', to: '/' },
+    { name: 'Новости', to: '/news' },
+    { name: item.title },
+  ];
 
   return (
     <div className={styles.page}>
-      <Helmet>
-        <title>{`${item.title} - Новости - JazzCollege48`}</title>
-        <meta name="description" content={item.description} />
-        <link rel="canonical" href={pageUrl} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:title" content={item.title} />
-        <meta property="og:description" content={item.description} />
-        <meta property="og:image" content={imageUrl} />
-        
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={pageUrl} />
-        <meta property="twitter:title" content={item.title} />
-        <meta property="twitter:description" content={item.description} />
-        <meta property="twitter:image" content={imageUrl} />
-      </Helmet>
-      
+      <Seo
+        title={item.title}
+        description={metaDescription}
+        image={coverImage}
+        type="article"
+        published={item.date}
+        jsonLd={[
+          newsArticleSchema(item, item.slug ?? slug!),
+          breadcrumbJsonLd(crumbs, pageUrl),
+        ]}
+      />
+      <div className="container">
+        <Breadcrumbs crumbs={crumbs} />
+      </div>      
       <article className={`container ${styles.articleContainer}`}>
         <header className={styles.header}>
           {item.subcategory && <p className={styles.subcategory}>{item.subcategory}</p>}
           <h1 className={styles.title}>{item.title}</h1>
-          <p className={styles.date}>{dateStr}</p>
+          <time className={styles.date} dateTime={item.date}>{dateStr}</time>
         </header>
 
         {coverImage && (
           <div className={styles.coverImageWrapper} onClick={() => allImages.length > 0 && openLightbox(allImages, 0)}>
-            <img src={coverImage} alt={item.title} className={styles.coverImage} />
+            <img
+              src={coverImage}
+              alt={item.title}
+              className={styles.coverImage}
+              width="1200"
+              height="900"
+              decoding="async"
+            />
             <div className={styles.coverOverlay}><span>🔍</span></div>
           </div>
         )}
 
         {item.content && (
             <div className={styles.contentBody}>
-              <ReactMarkdown>{item.content}</ReactMarkdown>
+              {/* Разметку из текста приводим к иерархии страницы: заголовки контента — не выше h3,
+                  картинки с нормальным alt и ленивой загрузкой. */}
+              <ReactMarkdown
+                components={{
+                  h1: (props) => <h3>{props.children}</h3>,
+                  h2: (props) => <h3>{props.children}</h3>,
+                  img: (props) => (
+                    <img
+                      src={props.src}
+                      alt={props.alt || `${item.title} — иллюстрация`}
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ),
+                }}
+              >
+                {item.content}
+              </ReactMarkdown>
             </div>
         )}
 
@@ -103,9 +157,30 @@ function NewsDetailPage() {
             <h2>Галерея</h2>
             <div className={styles.galleryGrid}>
               {allImages.map((src, index) => (
-                <div key={src} className={styles.galleryImageWrapper} onClick={() => openLightbox(allImages, index)}>
-                  <img src={src} alt={`${item.title} - фото ${index + 1}`} loading="lazy" />
-                </div>
+                // figure + ссылка на полномерное фото: картинку видит краулер, а не только JS-лайтбокс.
+                <figure key={src} className={styles.galleryImageWrapper}>
+                  <a
+                    href={src}
+                    className={styles.galleryLink}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLightbox(allImages, index);
+                    }}
+                  >
+                    <img
+                      src={src}
+                      alt={`${item.title} — фото ${index + 1} из ${allImages.length}`}
+                      className={styles.galleryImage}
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <figcaption className={styles.galleryCaption}>
+                    Фото {index + 1} из {allImages.length}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </section>
@@ -123,6 +198,7 @@ function NewsDetailPage() {
         initialIndex={lightboxIndex}
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
+        title={item.title}
       />
       <FloatingBackButton />
     </div>

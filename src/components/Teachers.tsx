@@ -19,7 +19,15 @@ function Teachers({ teachers }: TeachersProps) {
               {teacher.image ? (
                 <>
                   <div className={styles.teacherCardImageWrapper}>
-                    <img src={teacher.image} alt={teacher.name} className={styles.teacherCardImage} />
+                    <img
+                      src={teacher.image}
+                      alt={teacher.name}
+                      className={styles.teacherCardImage}
+                      width="848"
+                      height="1248"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className={styles.teacherCardInfo}>
                     <h3 className={styles.teacherCardName}>{teacher.name}</h3>

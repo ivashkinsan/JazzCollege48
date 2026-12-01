@@ -4,6 +4,8 @@ import { useTheme } from '../hooks/useTheme';
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import styles from './Header.module.css';
+import MobileDropdown from './MobileDropdown';
+import type { NavLinkProps } from './MobileDropdown';
 
 interface HeaderProps {
   navigation: NavigationEntry[];
@@ -37,28 +39,21 @@ function Header({ navigation }: HeaderProps) {
 
   const isHomePage = location.pathname === '/';
 
-  const getLinkProps = (item: NavigationItem, mobile = false) => {
+  const getLinkProps = (item: NavigationItem, mobile = false): NavLinkProps => {
     const isAnchor = item.href.startsWith('#');
 
-    if (isAnchor) {
-      // Для якорных ссылок: на главной — #anchor, на других — /#anchor (для перехода на главную + скролл)
-      // basename добавится автоматически React Router, НЕ добавляем baseName вручную!
-      const linkPath = isHomePage ? item.href : `/${item.href}`;
-      const isActive = isHomePage && location.hash === item.href;
+    // Для якорных ссылок: на главной — #anchor, на других — /#anchor (для перехода на главную + скролл)
+    // basename добавится автоматически React Router, НЕ добавляем baseName вручную!
+    const to = isAnchor ? (isHomePage ? item.href : `/${item.href}`) : item.href;
+    const isActive = isAnchor
+      ? isHomePage && location.hash === item.href
+      : location.pathname === item.href;
 
-      const className = mobile
-        ? `${styles.mobileLink}${isActive ? ` ${styles.mobileLinkActive}` : ''}`
-        : `${styles.dropdownLink}${isActive ? ` ${styles.dropdownLinkActive}` : ''}`;
-
-      return { to: linkPath, className, children: item.label, href: undefined as undefined };
-    }
-    
-    const isActive = location.pathname === item.href;
     const className = mobile
       ? `${styles.mobileLink}${isActive ? ` ${styles.mobileLinkActive}` : ''}`
       : `${styles.dropdownLink}${isActive ? ` ${styles.dropdownLinkActive}` : ''}`;
 
-    return { to: item.href, className, children: item.label, href: undefined as undefined };
+    return { to, className, children: item.label };
   };
 
   const isAnyDropdownActive = (items: NavigationEntry[]): boolean => {
@@ -86,27 +81,45 @@ function Header({ navigation }: HeaderProps) {
           className={styles.dropdownWrapper}
           onMouseEnter={() => setOpenDropdown(item.id)}
           onMouseLeave={() => setOpenDropdown(null)}
+          onFocus={() => setOpenDropdown(item.id)}
+          onBlur={(e) => {
+            // Фокус ушёл за пределы пункта — закрываем.
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpenDropdown(null);
+          }}
         >
-          <button
-            className={`${styles.dropdownTrigger}${hasActive ? ` ${styles.dropdownTriggerActive}` : ''}`}
+          {item.href ? (
+            <Link
+              to={item.href}
+              className={`${styles.dropdownTrigger}${hasActive ? ` ${styles.dropdownTriggerActive}` : ''}`}
+              aria-expanded={openDropdown === item.id}
+              aria-controls={`nav-menu-${item.id}`}
+            >
+              {item.label}
+              <span className={styles.dropdownArrow} aria-hidden="true">▾</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className={`${styles.dropdownTrigger}${hasActive ? ` ${styles.dropdownTriggerActive}` : ''}`}
+              aria-expanded={openDropdown === item.id}
+              aria-controls={`nav-menu-${item.id}`}
+              onClick={() => setOpenDropdown(openDropdown === item.id ? null : item.id)}
+            >
+              {item.label}
+              <span className={styles.dropdownArrow} aria-hidden="true">▾</span>
+            </button>
+          )}
+          {/* Пункты всегда в DOM: закрытое меню скрыто через visibility, ссылки видны краулеру. */}
+          <div
+            id={`nav-menu-${item.id}`}
+            className={`${styles.dropdownMenu}${openDropdown === item.id ? ` ${styles.dropdownMenuOpen}` : ''}`}
           >
-            {item.label}
-            <span className={styles.dropdownArrow}>▾</span>
-          </button>
-          <div className={`${styles.dropdownMenu}${openDropdown === item.id ? ` ${styles.dropdownMenuOpen}` : ''}`}>
             {item.items.map(child => {
               const props = getLinkProps(child);
-              if (props.to) {
-                return (
-                  <Link key={child.id} to={props.to} className={props.className} onClick={() => setOpenDropdown(null)}>
-                    {props.children}
-                  </Link>
-                );
-              }
               return (
-                <a key={child.id} href={props.href} className={props.className} onClick={() => setOpenDropdown(null)}>
+                <Link key={child.id} to={props.to} className={props.className} onClick={() => setOpenDropdown(null)}>
                   {props.children}
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -116,70 +129,32 @@ function Header({ navigation }: HeaderProps) {
 
     // Обычная ссылка
     const linkProps = getLinkProps(item);
-    if (linkProps.to) {
-      return (
-        <Link key={item.id} to={linkProps.to} className={linkProps.className}>
-          {linkProps.children}
-        </Link>
-      );
-    }
     return (
-      <a key={item.id} href={linkProps.href} className={linkProps.className}>
+      <Link key={item.id} to={linkProps.to} className={linkProps.className}>
         {linkProps.children}
-      </a>
+      </Link>
     );
   };
 
-  // Мобильное меню — рекурсивный рендер
+  // Мобильное меню: аккордеон вынесен в MobileDropdown (хук useState больше не вызывается в .map)
   const renderMobileItem = (item: NavigationEntry) => {
     if (isDropdown(item)) {
-      const [dropdownOpen, setDropdownOpen] = useState(false);
-      const hasActive = isAnyDropdownActive(item.items);
-
       return (
-        <div key={item.id} className={styles.mobileDropdown}>
-          <button
-            className={`${styles.mobileDropdownTrigger}${hasActive ? ` ${styles.mobileDropdownTriggerActive}` : ''}`}
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-          >
-            {item.label}
-            <span className={`${styles.mobileArrow}${dropdownOpen ? ` ${styles.mobileArrowOpen}` : ''}`}>▾</span>
-          </button>
-          {dropdownOpen && (
-            <div className={styles.mobileDropdownMenu}>
-              {item.items.map((child: any) => {
-                const props = getLinkProps(child, true);
-                if (props.to) {
-                  return (
-                    <Link key={child.id} to={props.to} className={props.className} onClick={handleMobileLinkClick}>
-                      {props.children}
-                    </Link>
-                  );
-                }
-                return (
-                  <a key={child.id} href={props.href} className={props.className} onClick={handleMobileLinkClick}>
-                    {props.children}
-                  </a>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <MobileDropdown
+          key={item.id}
+          item={item}
+          hasActive={isAnyDropdownActive(item.items)}
+          onLinkClick={handleMobileLinkClick}
+          getLinkProps={getLinkProps}
+        />
       );
     }
 
     const linkProps = getLinkProps(item, true);
-    if (linkProps.to) {
-      return (
-        <Link key={item.id} to={linkProps.to} className={linkProps.className} onClick={handleMobileLinkClick}>
-          {linkProps.children}
-        </Link>
-      );
-    }
     return (
-      <a key={item.id} href={linkProps.href} className={linkProps.className} onClick={handleMobileLinkClick}>
+      <Link key={item.id} to={linkProps.to} className={linkProps.className} onClick={handleMobileLinkClick}>
         {linkProps.children}
-      </a>
+      </Link>
     );
   };
 
@@ -192,6 +167,7 @@ function Header({ navigation }: HeaderProps) {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
           aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
         >
           <span className={`${styles.burgerLine} ${mobileMenuOpen ? styles.burgerLineOpen1 : ''}`} />
           <span className={`${styles.burgerLine} ${mobileMenuOpen ? styles.burgerLineOpen2 : ''}`} />
@@ -214,7 +190,7 @@ function Header({ navigation }: HeaderProps) {
 
         <div className={styles.headerRight}>
           {/* Десктопная навигация */}
-          <nav className={styles.headerNav}>
+          <nav className={styles.headerNav} aria-label="Основная навигация">
             {navigation.map(renderNavItem)}
           </nav>
 
@@ -233,9 +209,9 @@ function Header({ navigation }: HeaderProps) {
       </div>
 
       {/* Мобильное меню */}
-      <div className={`${styles.mobileMenu}${mobileMenuOpen ? ` ${styles.mobileMenuOpen}` : ''}`}>
+      <div id="mobile-menu" className={`${styles.mobileMenu}${mobileMenuOpen ? ` ${styles.mobileMenuOpen}` : ''}`}>
         <div className={styles.mobileMenuContent}>
-          <nav className={styles.mobileNav}>
+          <nav className={styles.mobileNav} aria-label="Основная навигация">
             {navigation.map(renderMobileItem)}
           </nav>
         </div>
