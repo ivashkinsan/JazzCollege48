@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollBehavior } from '../utils/motion';
 
 function ScrollToHash() {
   const location = useLocation();
@@ -15,7 +16,7 @@ function ScrollToHash() {
 
           window.scrollTo({
             top: offsetPosition,
-            behavior: 'smooth'
+            behavior: scrollBehavior()
           });
         }
       }, 100);

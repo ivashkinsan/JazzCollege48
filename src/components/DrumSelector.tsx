@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { scrollBehavior } from '../utils/motion';
 import styles from './DrumSelector.module.css';
 
 interface DrumSelectorProps {
@@ -24,7 +25,7 @@ const DrumSelector: React.FC<DrumSelectorProps> = ({ options, value, onChange, l
     const list = listRef.current;
     const targetIndex = getInitialIndex();
     if (list && targetIndex !== -1) {
-      list.scrollTo({ top: targetIndex * ITEM_HEIGHT, behavior: 'smooth' });
+      list.scrollTo({ top: targetIndex * ITEM_HEIGHT, behavior: scrollBehavior() });
       setHighlightedIndex(targetIndex);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -46,7 +47,7 @@ const DrumSelector: React.FC<DrumSelectorProps> = ({ options, value, onChange, l
     const currentIdx = Math.round(currentScrollTop / ITEM_HEIGHT);
     const newIndex = Math.max(0, Math.min(options.length - 1, currentIdx + direction));
     
-    list.scrollTo({ top: newIndex * ITEM_HEIGHT, behavior: 'smooth' });
+    list.scrollTo({ top: newIndex * ITEM_HEIGHT, behavior: scrollBehavior() });
 
     // Даем время на завершение анимации и сбрасываем флаг
     setTimeout(() => {
@@ -88,7 +89,7 @@ const DrumSelector: React.FC<DrumSelectorProps> = ({ options, value, onChange, l
     const target = Math.max(0, Math.min(options.length - 1, index));
     setHighlightedIndex(target);
     if (list) {
-      list.scrollTo({ top: target * ITEM_HEIGHT, behavior: 'smooth' });
+      list.scrollTo({ top: target * ITEM_HEIGHT, behavior: scrollBehavior() });
     }
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);

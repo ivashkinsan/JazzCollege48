@@ -3,3 +3,16 @@ npm run admin
 npm run dev
 дописать в строке запущенной сборки
 http://localhost:5173/admin
+
+
+Все режимы
+Команда	Что делает
+npm run deploy:status	план без изменений (dry-run)
+npm run deploy:fast	сборка + заливка только нового/изменённого + удаление исчезнувшего
+node scripts/deploy-fast.js --mirror	то же + убрать с сервера лишнее (старые бандлы)
+... --no-delete	ничего не удалять
+... --skip=media,vipuskniki	эти каталоги не трогать вообще
+... --ignore=*.md	не заливать такие файлы
+... --force	залить всё заново, игнорируя состояние
+npm run deploy	старый полный: очистка сервера + все 177 МБ (когда нужен «чистый» сервер)
+npm run deploy:htaccess	один .htaccess

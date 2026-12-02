@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { scrollBehavior } from '../utils/motion';
 import styles from './Lightbox.module.css';
 
 interface LightboxProps {
@@ -62,7 +63,7 @@ function Lightbox({ images, initialIndex, isOpen, onClose, title }: LightboxProp
       const activeThumbnail = thumbnailsRef.current.children[currentIndex] as HTMLElement;
       if (activeThumbnail) {
         activeThumbnail.scrollIntoView({
-          behavior: 'smooth',
+          behavior: scrollBehavior(),
           block: 'nearest',
           inline: 'center'
         });

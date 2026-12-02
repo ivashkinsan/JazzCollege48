@@ -8,6 +8,7 @@ import YearFilter from '../components/YearFilter';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, videoSchema } from '../utils/schema';
+import { scrollBehavior } from '../utils/motion';
 import { SITE_URL } from '../constants/site';
 
 // Helper to get unique years from video items
@@ -53,7 +54,7 @@ function VideosPage() {
       return;
     }
     setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
   }, [selectedYear]);
 

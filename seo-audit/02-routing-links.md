@@ -19,7 +19,7 @@
 | Нет onClick-Only навигации | ✅ | `useNavigate` только в [`FloatingBackButton.tsx`](../src/components/FloatingBackButton.tsx):23 (`navigate(-1)`, не ссылочная) |
 | Карточки новостей ссылочные | ✅ | [`src/pages/NewsPage.tsx`](../src/pages/NewsPage.tsx):198 — заголовок обёрнут в `Link`; [`NewsPreview.tsx`](../src/components/NewsPreview.tsx):106 |
 | Якорные target-ы существуют | ✅ | `id="about"`, `id="specialties"`, `id="teachers"`, `id="contacts"`, `id="admission"`, `id="hero"`, `id="news"`, `id="graduates"`, `id="achievements"` — все 9 найдены |
-| Внешние ссылки | ⚠️ | `rel="noopener noreferrer"` ([`Contacts.tsx`](../src/components/Contacts.tsx):24, 44, [`LibraryPage.tsx`](../src/pages/LibraryPage.tsx):119) ✅; `mailto:` есть (`Contacts.tsx`:38-40), **`tel:`-ссылка закомментирована** (`Contacts.tsx`:30-35) — телефон не кликабелен, хотя номер есть в `collegeInfo.ts:7`. **Не сделано (2026-12-01)**: `tel:`-блок ([`Contacts.tsx`](../src/components/Contacts.tsx):30-35) не раскомментирован, кликабельный телефон не добавлен. |
+| Внешние ссылки | ⚠️ | `rel="noopener noreferrer"` ([`Contacts.tsx`](../src/components/Contacts.tsx):24, 44, [`LibraryPage.tsx`](../src/pages/LibraryPage.tsx):119) ✅; `mailto:` есть (`Contacts.tsx`:38-40), **`tel:`-ссылка закомментирована** (`Contacts.tsx`:30-35) — телефон не кликабелен, хотя номер есть в `collegeInfo.ts:7`. **==Выполнено==** (2026-12-01): `tel:`-блок раскомментирован в [`Contacts.tsx`](../src/components/Contacts.tsx) — номер из `collegeInfo.ts:7`, `href` = `tel:+7(4742)41-41-71` (пробелы срезаны), иконка `📞` с `aria-hidden`; ссылка сайта с `http` → `https` при `rel="noopener noreferrer"`. Проверка кликабельности на живом телефоне — рантайм. |
 | Фильтры не плодят индексируемые URL | ✅ | Годовые фильтры — чистый state, без query-параметров ([`YearFilter.tsx`](../src/components/YearFilter.tsx):25, 33); `useSearchParams` в проекте нет. Пагинации с отдельными URL нет → `rel=next/prev` не требуется. Canonical для фильтров не нужен |
 | Полное покрытие crawl-путей через footer | ✅ | Footer флаттит дропдауны → все дочерние ссылки (`/orchestra`, `/graduates`, `/achievements`, `/dai`, `/specialties`…) присутствуют в DOM на всех страницах ([`Footer.tsx`](../src/components/Footer.tsx):21-23) |
 | A11y бургера | ✅ | `aria-label`, `aria-expanded` ([`Header.tsx`](../src/components/Header.tsx):193-194) |
@@ -94,7 +94,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 </Link>
 ```
 
-Не сделано (2026-12-01): заголовок карточки в [`NewsPreview.tsx`](../src/components/NewsPreview.tsx):97 остаётся текстом, anchor-тексты «Подробнее →»/«Все новости →» не изменены.
+**==Выполнено==** (2026-12-01): шаблон внедрён — заголовок карточки карусели обёрнут в `Link` на `/news/:slug` ([`NewsPreview.tsx`](../src/components/NewsPreview.tsx), класс `.cardTitleLink` в [`NewsPreview.module.css`](../src/components/NewsPreview.module.css)), кнопка ведёт туда же и подписана «Подробнее: {название}» (текст режется `clamp()` из [`src/utils/seo.ts`](../src/utils/seo.ts)). «Все новости →» оставлен как есть — якорь понятен из заголовка секции.
 
 ```apache
 # public/.htaccess — 301 для дубля /videos2 (и легаси /department)

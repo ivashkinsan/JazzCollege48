@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "type-check": "tsc --noEmit",
     "deploy": "npm run build && node scripts/deploy.js",
+    "deploy:fast": "npm run build && node scripts/deploy-fast.js",
+    "deploy:status": "node scripts/deploy-fast.js --dry-run",
     "deploy:htaccess": "node scripts/deploy-htaccess.js",
     "verify:live": "node scripts/verify-live.mjs",
     "build:server": "tsc --project tsconfig.node.json",

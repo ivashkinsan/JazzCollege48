@@ -5,6 +5,7 @@ import styles from './LibraryPage.module.css';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { SITE_URL } from '../constants/site';
+import { scrollBehavior } from '../utils/motion';
 
 function LibraryPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('Все');
@@ -61,7 +62,7 @@ function LibraryPage() {
 
     // A small timeout can help ensure the DOM is updated before scrolling
     setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
     
   }, [selectedCategory]);

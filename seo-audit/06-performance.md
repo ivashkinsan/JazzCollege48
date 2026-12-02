@@ -82,20 +82,20 @@
 
 | Приоритет | Область | Файл/место | Проблема | Как исправить |
 |---|---|---|---|---|
-| 🔴 | LCP | `Hero.tsx`:9, `Hero.module.css`:9-11, `dist/foto/Full.png` 517.2 KB | Фон hero — CSS-картинка, грузится только после JS, без `preload`/`fetchpriority`; LCP = текст | Заменить на `<img>` в markup с `fetchPriority="high"` и `<link rel="preload">` в `index.html` (код ниже) |
-| 🔴 | Вес страницы | `NewsDetailPage.tsx`:105-108; `dist/media/2026/2026-06-12-my-vernulis…` 26.26 MB / 82 файла | Одна новость = 82 полноразмерных фото (26 MB) в DOM, без миниатюр и без ограничения | Ограничить галерею + `<picture>` с миниатюрой, полное фото только по клику через `<a href>` (шаг 4) |
-| 🔴 | Вес главной | `AchievementsPreview.tsx`:19 (6 × 0.7–2.2 MB), `Specialties.tsx`:58 (6.2 MB), `Teachers.tsx`:22 (2.8 MB без lazy), `Graduates.tsx`:26 (9.6 MB) | Главная при скролле тянет 20–25 MB; 11 фото преподавателей грузятся сразу | `srcset`/`<picture>` с WebP-миниатюрами (sharp при сборке), `loading="lazy"` + `width`/`height` на все контентные img, сканы дипломов сжать до ≤ 200 KB |
-| 🔴 | TBT | `VideoCard.tsx`:24-31 | 17 YouTube-iframe на `/videos` грузятся при первом рендере | `loading="lazy"` на iframe + клик-замена превью (facade, шаг 7 `VideoObject`) |
-| 🟠 | Code-splitting | `App.tsx`:19-29; `vite.config.js`:99-104 | Один чанк 231.2 KB парсится на всех маршрутах; `react-markdown` только для `/news/:slug` | `React.lazy` + `Suspense` по маршрутам, `manualChunks` для vendor |
-| 🟠 | Формат картинок | `vite.config.js`:70-80; в `dist` 551 jpg / 23 png / 2 webp | Только q75 jpg/png, WebP/AVIF почти нет (2 файла) — 100.9 MB `media/` | Генерация `.webp`/`.avif` рядом с оригиналом при сборке (sharp уже в devDeps) |
-| 🟠 | Оптимизация сканов | `dist/Diploms` 38.7 MB / 53 (`public/Diploms` 62.8 MB → только 1.6×) | Сканы дипломов 2.0–2.2 MB, не сжимаются как фото | Отдельный шаг сборки: 1200 px по длинной стороне, q70 → webp (код ниже) |
-| 🟠 | PWA-прекеш | `vite.config.js`:26-27; `dist/sw.js` (37 записей, `logo_JazzCollege48.svg` 1504.1 KB) | Первый визит скачивает ~8 MB, включая 1.5 MB SVG и 13 PNG инструментов | Сузить `globPatterns` до критического (`*.html`, `*.css`, критические js, иконки Logo), SVG заменить на 20–30 KB, крупные png — runtime-кэш |
-| 🟠 | Кэш | `public/.htaccess`:1-5, `dist` 168.1 MB | Нет `Cache-Control` для хешированных `/assets/*` (должно быть 1 год immutable), нет gzip/brotli в репозитории | Правила `.htaccess` из шага 5 (`mod_expires`, `DEFLATE`, `brotli`), проверить в рантайме |
-| 🟡 | Деплой | `package.json`:8, `scripts/deploy.js`:43 | `dist/server/` (104 файла) + `dist/types/` + PDF выкладываются в web-root | Исключить серверную сборку из web-деплоя (отдельный `dist-web`), проверять доступность `/server/*.js` |
-| 🟡 | Шрифт | `global.css`:19-20 | Системный стек, `font-weight: 500/600/700` рендерится синтетически: на Android/Roboto — тоньше, на Windows — перетяжёлый, иерархия h1/h2 «плывёт» | 1 web-шрифт (2 веса) с `font-display: swap` + `preload`, либо оставить стек и уменьшить число весов до 400/700 |
-| 🟡 | Мёртвая зависимость | `package.json`:64 `unplugin-imagemin` | Плагин не подключён в `plugins` (`vite.config.js`:20-81) | Удалить из `package.json` или подключить и убрать `ViteImageOptimizer` |
-| 🟢 | Положительное | `global.css`:159-163, `Hero.module.css`:3-4, `lazy` в 8 местах, `Header.tsx`:202, `Footer.tsx`:38, `About.tsx`:52-58, отсутствие web-шрифтов, `modulepreload` vendor, PWA-офлайн | Правильные базовые правила img, dvh-высота hero, `alt`+размеры в шапке/футере/About, шрифтов нет → CLS по шрифтам = 0 | Сохранить; `lazy`/размеры распространить на все img |
-| 🟢 | Мелочи | `global.css`:13 `scroll-behavior: smooth` | Долгая анимация скролла, «съедает» быстрые нажатия на CTA | Оставить для accessibility, при `prefers-reduced-motion` выключить |
+| 🔴 | LCP | `Hero.tsx`:9, `Hero.module.css`:9-11, `dist/foto/Full.png` 517.2 KB | Фон hero — CSS-картинка, грузится только после JS, без `preload`/`fetchpriority`; LCP = текст | Заменить на `<img>` в markup с `fetchPriority="high"` и `<link rel="preload">` в `index.html` (код ниже) | **==Выполнено==** (2026-12-01): hero — `<img>` с `width="1664" height="928"` + `fetchPriority="high"` + `alt` ([`src/components/Hero.tsx`](../src/components/Hero.tsx)), картинка в markup и учитывается Яндекс.Картинками; `<link rel="preload" as="image" href="/foto/Full.png" fetchpriority="high">` в [`index.html`:12-13](../index.html). LCP переснять в рантайме (текст hero больше не обязан ждать JS). |
+| 🔴 | Вес страницы | `NewsDetailPage.tsx`:105-108; `dist/media/2026/2026-06-12-my-vernulis…` 26.26 MB / 82 файла | Одна новость = 82 полноразмерных фото (26 MB) в DOM, без миниатюр и без ограничения | Ограничить галерею + `<picture>` с миниатюрой, полное фото только по клику через `<a href>` (шаг 4) | **==Выполнено==** (2026-12-01, часть): галерея новости — `<figure>` + `<a href={src}>` с `figcaption` «Фото N из M», `loading="lazy"`, `decoding="async"`, `width`/`height` (краулер и Яндекс.Картинки видят оригинал ссылкой, лайтбокс — усиление). Осталось закрыто (2026-12-01): галерея страницы ограничена первыми 20 миниатюрами (`visibleImages = allImages.slice(0, 20)`, подпись `.galleryMore`), полный список — в лайтбоксе. Осталось: `<picture>`/`srcset` с WebP-миниатюрами (sharp при сборке), вес файлов на диске не снижен. |
+| 🔴 | Вес главной | `AchievementsPreview.tsx`:19 (6 × 0.7–2.2 MB), `Specialties.tsx`:58 (6.2 MB), `Teachers.tsx`:22 (2.8 MB без lazy), `Graduates.tsx`:26 (9.6 MB) | Главная при скролле тянет 20–25 MB; 11 фото преподавателей грузятся сразу | `srcset`/`<picture>` с WebP-миниатюрами (sharp при сборке), `loading="lazy"` + `width`/`height` на все контентные img, сканы дипломов сжать до ≤ 200 KB | **==Выполнено==** (2026-12-01, часть): `loading="lazy"` + `width`/`height` + `decoding="async"` распространены на все контентные img (12 файлов, шаг 4 строка 38 отчёта `04`); 11 фото преподавателей грузятся лениво. Осталось: `srcset`/WebP-миниатюры при сборке, сжатие `Diploms` (38.7 MB), удаление 5 неиспользуемых PNG инструментов (`src/data/static/estradaDepartment.ts:58,61,64,67,69`), решение по `daiPrograms.ts`. |
+| 🔴 | TBT | `VideoCard.tsx`:24-31 | 17 YouTube-iframe на `/videos` грузятся при первом рендере | `loading="lazy"` на iframe + клик-замена превью (facade, шаг 7 `VideoObject`) | **==Выполнено==** (2026-12-01, часть): `loading="lazy"` на iframe в [`src/components/VideoCard.tsx`](../src/components/VideoCard.tsx):27 (проверено в коде и в бандле) — 17 плеера стартуют по мере скролла, `title` на iframe есть. Осталось: facade (клик-замена превью) — превью есть (`thumbnail` в `videos.json`), схема `VideoObject` отдаёт `embedUrl`/`contentUrl`/`thumbnailUrl`. |
+| 🟠 | Code-splitting | `App.tsx`:19-29; `vite.config.js`:99-104 | Один чанк 231.2 KB парсится на всех маршрутах; `react-markdown` только для `/news/:slug` | `React.lazy` + `Suspense` по маршрутам, `manualChunks` для vendor | **Не сделано (2026-12-01)**: `React.lazy` + `Suspense` и `manualChunks` не подключены — один чанк на всех маршрутах (см. `01` §3 строка 58, `08` §2 строка 40). Сделано смежное: удалены страницы-дубли (`VideosPage2.tsx`, `DepartmentPage.tsx`) и мёртвые `PhotosPage.tsx`/`PreviewCard.tsx` с их CSS. Внедрение требует проверки, что Яндекс видит контент ленивых роутов. |
+| 🟠 | Формат картинок | `vite.config.js`:70-80; в `dist` 551 jpg / 23 png / 2 webp | Только q75 jpg/png, WebP/AVIF почти нет (2 файла) — 100.9 MB `media/` | Генерация `.webp`/`.avif` рядом с оригиналом при сборке (sharp уже в devDeps) | **Не сделано (2026-12-01)**: генератор WebP/AVIF при сборке не написан — `media/` (100.9 MB) и `Diploms` (38.7 MB) остаются jpg/png. `sharp` подтверждённо работает в песочнице (используется [`scripts/generate-og-image.ts`](../scripts/generate-og-image.ts) и [`scripts/measure-dims.mjs`](../scripts/measure-dims.mjs)). Задача объёмная: 437+53 файлов, нужна схема путей (`<img>`/`srcset`) и проверка, что Яндекс.Картинки индексируют webp. |
+| 🟠 | Оптимизация сканов | `dist/Diploms` 38.7 MB / 53 (`public/Diploms` 62.8 MB → только 1.6×) | Сканы дипломов 2.0–2.2 MB, не сжимаются как фото | Отдельный шаг сборки: 1200 px по длинной стороне, q70 → webp (код ниже) | **Не сделано (2026-12-01)**: отдельный шаг сжатия сканов не добавлен — `dist/Diploms` те же 38.7 MB. Запись зависит от строки выше (WebP-конвейер); сканы грузятся лениво (`loading="lazy"`, `width`/`height`), так что CLS нет, вес есть. |
+| 🟠 | PWA-прекеш | `vite.config.js`:26-27; `dist/sw.js` (37 записей, `logo_JazzCollege48.svg` 1504.1 KB) | Первый визит скачивает ~8 MB, включая 1.5 MB SVG и 13 PNG инструментов | Сузить `globPatterns` до критического (`*.html`, `*.css`, критические js, иконки Logo), SVG заменить на 20–30 KB, крупные png — runtime-кэш | **==Выполнено==** (2026-12-01, часть): из `public/` удалены все файлы с нулём ссылок, включая прекешиваемые `logo_JazzCollege48.svg` (1.5 MB), `logo_type_1.png`, `logo_type_2.png` и 10 jpg с хеш-именами — они больше не в `dist/` и не в прекеше (после сборки в корне `dist/` остался один png — `og-image.png`). `globPatterns` не сужены (критический js/css/html + иконки Logo по-прежнему в прекеше, `maximumFileSizeToCacheInBytes` 3 MB). Осталось: сузить `globPatterns`, 13 PNG инструментов перевести в runtime-кэш; проверка у повторного посетителя — runtime. |
+| 🟠 | Кэш | `public/.htaccess`:1-5, `dist` 168.1 MB | Нет `Cache-Control` для хешированных `/assets/*` (должно быть 1 год immutable), нет gzip/brotli в репозитории | Правила `.htaccess` из шага 5 (`mod_expires`, `DEFLATE`, `brotli`), проверить в рантайме | **==Выполнено==** (2026-12-01): [`public/.htaccess`](../public/.htaccess) — `mod_expires` (картинки/шрифты 1 год, html 0, json 5 мин), `mod_deflate` + задел под `mod_brotli`, no-cache для `sw.js`/`registerSW.js`/`index.html`; отдельный [`public/assets/.htaccess`](../public/assets/.htaccess) — `Cache-Control "public, max-age=31536000, immutable"` (basename хэшированных чанков не совпадает с `<FilesMatch>` в корне). Работоспособность зависит от `AllowOverride` хостинга — проверять `curl -sI` на боевых URL. |
+| 🟡 | Деплой | `package.json`:8, `scripts/deploy.js`:43 | `dist/server/` (104 файла) + `dist/types/` + PDF выкладываются в web-root | Исключить серверную сборку из web-деплоя (отдельный `dist-web`), проверять доступность `/server/*.js` | **Не сделано (2026-12-01)**: `dist/server/` (104 файла) и `dist/types/` по-прежнему выкладываются в web-root ([`scripts/deploy.js`](../scripts/deploy.js):40-43). Смягчено: `/server/` и `/data/` закрыты от индексации в [`public/robots.txt`](../public/robots.txt), честный 404 для отсутствующих `.js`/`.json` в [`public/.htaccess`](../public/.htaccess). Осталось: не компилировать NestJS в web-делой (`dist-web`), проверять `curl -sI https://jazzcollege48.ru/server/content.service.js`. |
+| 🟡 | Шрифт | `global.css`:19-20 | Системный стек, `font-weight: 500/600/700` рендерится синтетически: на Android/Roboto — тоньше, на Windows — перетяжёлый, иерархия h1/h2 «плывёт» | 1 web-шрифт (2 веса) с `font-display: swap` + `preload`, либо оставить стек и уменьшить число весов до 400/700 | **Оставлено как есть (2026-12-01)**: системный стек сохранён (web-шрифтов нет → CLS по шрифтам 0, FOUT нет, нет запросов к Google Fonts — строка 49 этого отчёта), число весов не сокращали: правка трогает типографику всего сайта и требует согласования с дизайн-системой. |
+| 🟡 | Мёртвая зависимость | `package.json`:64 `unplugin-imagemin` | Плагин не подключён в `plugins` (`vite.config.js`:20-81) | Удалить из `package.json` или подключить и убрать `ViteImageOptimizer` | **Не сделано (2026-12-01)**: `unplugin-imagemin` ([`package.json`](../package.json):64) по-прежнему не зарегистрирован в `plugins` (`vite.config.js`:20-81) — мёртвая зависимость, удаление из `package.json` не выполняли (правки в `package.json` ограничены добавлением скриптов сборки). Подключение плагина конфликтует с `ViteImageOptimizer` — решать при внедрении WebP-конвейера (строка 90). |
+| 🟢 | Положительное | `global.css`:159-163, `Hero.module.css`:3-4, `lazy` в 8 местах, `Header.tsx`:202, `Footer.tsx`:38, `About.tsx`:52-58, отсутствие web-шрифтов, `modulepreload` vendor, PWA-офлайн | Правильные базовые правила img, dvh-высота hero, `alt`+размеры в шапке/футере/About, шрифтов нет → CLS по шрифтам = 0 | Сохранить; `lazy`/размеры распространить на все img | **==Выполнено==** (2026-12-01, часть): `loading="lazy"` + `decoding="async"` + `width`/`height` на 12 файлах (`Teachers.tsx`, `Graduates.tsx`, `GraduatesPage.tsx`, `NewsPage.tsx`, `NewsPreview.tsx`, `Concerts.tsx`, `ConcertsPreview.tsx`, `Specialties.tsx`, `AchievementCard.tsx`, `OrchestraPage.tsx`, `Lightbox.tsx`, `NewsDetailPage.tsx` — 13 с hero). `lazy`/размеры не остались только у hero (нужен `fetchpriority="high"`) и у cover-картинки новости над складкой. |
+| 🟢 | Мелочи | `global.css`:13 `scroll-behavior: smooth` | Долгая анимация скролла, «съедает» быстрые нажатия на CTA | Оставить для accessibility, при `prefers-reduced-motion` выключить | **==Выполнено==** (2026-12-01): правило добавлено — `@media (prefers-reduced-motion: reduce)` в [`src/styles/variables.css`](../src/styles/variables.css) (анимации, `transition` и `scroll-behavior` отключаются, `animation-iteration-count` = 1); JS-прокрутка проверяет ту же настройку через `scrollBehavior()` из [`src/utils/motion.ts`](../src/utils/motion.ts) — `ScrollToTop`, `ScrollToNext`, `ScrollToHash`, `Lightbox`, `YearFilter`, `DrumSelector` и 5 страниц. Проверка с эмуляцией reduced motion — рантайм. |
 
 ## 9. Код
 
@@ -128,12 +128,16 @@ import { asset } from "../utils/asset";
 .heroOverlay { position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.6); z-index: 0; }
 ```
 
+**==Выполнено==** (2026-12-01, часть): шаблон внедрён — [`src/components/Hero.tsx`](../src/components/Hero.tsx) рендерит `<img>` с `fetchPriority="high"`, `decoding="async"`, `alt`, `width="1664" height="928"` (реальные пропорции `foto/Full.png`) и `className={styles.heroImage}`, оверлей — существующий `::before`. web-шрифтов нет, `srcSet` с WebP-миниатюрами не подключён (конвейер строки 90–91 не сделан), картинка — `asset("/foto/Full.png")`.
+
 `index.html` — единственный честный preload (он же единственный, что видит краулер и Lighthouse):
 
 ```html
 <link rel="preload" as="image" href="/foto/Full-960.webp" fetchpriority="high" />
 <link rel="preconnect" href="https://www.youtube.com" />
 ```
+
+**==Выполнено==** (2026-12-01, часть): preload добавлен — [`index.html`:12-13](../index.html) `<link rel="preload" as="image" href="/foto/Full.png" fetchpriority="high">` (href = реальный файл, а не `/foto/Full-960.webp`). `preconnect` не добавлен: iframe грузятся лениво, пред-соединение поднимает лишние запросы на легковесном хостинге (строка 23 отчёта `03`).
 
 **9.2. Code-splitting** (`src/App.tsx` + `vite.config.js`)
 
@@ -163,6 +167,8 @@ assetsInlineLimit: 2048,
 build: { target: "es2020" },
 ```
 
+**Не сделано (2026-12-01)**: `React.lazy` + `Suspense` + `manualChunks` не внедрены (строки 89, 58 отчёта `01`); `package.json` и `vite.config.js` в этом шаге не трогали, кроме скриптов сборки. Внедрение требует проверки, что Яндекс снимает снимок ленивых роутов.
+
 **9.3. sizes/miniatures при сборке** (`scripts/generate-webp.ts`, sharp есть в `package.json`:60)
 
 ```ts
@@ -190,6 +196,8 @@ for (const dir of DIRS) {
 }
 ```
 
+**Не сделано (2026-12-01)**: `scripts/generate-webp.ts` не написан (строки 90–91). `sharp` проверенно работает (используется в [`scripts/generate-og-image.ts`](../scripts/generate-og-image.ts) и [`scripts/measure-dims.mjs`](../scripts/measure-dims.mjs)), объём — 437 + 53 + 40 файлов: нужен конвейер + `<picture>`/`srcset` и проверка индексирования webp в Яндексе.
+
 ```jsonc
 // package.json
 "build": "tsx src/server/utils/generate-static-data.ts && tsx scripts/generate-webp.ts && tsx scripts/generate-sitemap.ts && vite build"
@@ -211,6 +219,8 @@ for (const dir of DIRS) {
 
 `width`/`height` берём из реальных пропорций файла и задаём в CSS `aspect-ratio` карточки, чтобы картинка не сдвигала сетку (CLS).
 
+**==Выполнено==** (2026-12-01): правило применено на всех контентных img — `width`/`height` из реальных размеров файла (замер `sharp`), `loading="lazy"` и `decoding="async"`; список 13 файлов и пропорции — строка 38 отчёта `04`. `aspect-ratio` есть у карточек, где он был исходно (галерея новости, карточка достижения).
+
 **9.5. iframe-фасад** (`src/components/VideoCard.tsx`:24-31)
 
 ```tsx
@@ -223,6 +233,8 @@ const [active, setActive] = useState(false);
   </button>
 )}
 ```
+
+**==Выполнено==** (2026-12-01, часть): на iframe в [`src/components/VideoCard.tsx`](../src/components/VideoCard.tsx):27 стоит `loading="lazy"` — 17 плеера грузятся по мере скролла (строка 88). Фасад (кнопка-превью вместо iframe) не внедрён: `thumbnail` в данных есть, превью — превью без `<button>`-обёртки; схема `VideoObject` (`videoSchema` в [`src/utils/schema.ts`](../src/utils/schema.ts)) отдаёт `embedUrl`, `contentUrl`, `thumbnailUrl`.
 
 **9.6. Ограничение галереи** (`src/pages/NewsDetailPage.tsx`:105-108)
 
@@ -241,6 +253,8 @@ const [shown, setShown] = useState(20);
 )}
 ```
 
+**==Выполнено==** (2026-12-01, часть): галерея новости ([`src/pages/NewsDetailPage.tsx`](../src/pages/NewsDetailPage.tsx)) — `<figure>` + `<a href={src}>` + `<figcaption>` «Фото N из M» + `loading="lazy"`, `width`/`height`, `decoding="async"`. Ограничение по 20 фото сделано (2026-12-01): сетка — `visibleImages = allImages.slice(0, 20)` + подпись `.galleryMore` ([`src/pages/NewsDetailPage.tsx`](../src/pages/NewsDetailPage.tsx), [`NewsDetailPage.module.css`](../src/pages/NewsDetailPage.module.css)), полный список — в лайтбоксе. Осталось: `thumbnail(src)` и WebP — вес файлов на диске (26 MB) не снижен.
+
 **9.7. Не деплоить сервер в web-root** (`package.json`:8, `scripts/deploy.js`:21)
 
 ```jsonc
@@ -253,6 +267,8 @@ const [shown, setShown] = useState(20);
 // scripts/deploy.js — меняем локальную папку
 const LOCAL_DIR = process.env.DIST_DIR || "./dist-web";
 ```
+
+**Не сделано (2026-12-01)**: `dist-web` не введён — [`scripts/deploy.js`](../scripts/deploy.js):21,40-43 по-прежнему выкладывает весь `dist/`, включая `dist/server/` (104 файла) и `dist/types/`; `/server/` закрыт от индексации в [`public/robots.txt`](../public/robots.txt) (строка 94).
 
 ## 10. Проверить в рантайме (по коду не измерить)
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { scrollBehavior } from '../utils/motion';
 import styles from './ScrollToTop.module.css';
 
 function ScrollToTop() {
@@ -20,7 +21,7 @@ function ScrollToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   };
 

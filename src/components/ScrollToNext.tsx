@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { scrollBehavior } from '../utils/motion';
 import styles from './ScrollToNext.module.css';
 
 function ScrollToNext() {
@@ -35,7 +36,7 @@ function ScrollToNext() {
     const nextSection = findNextSection();
     if (nextSection) {
       nextSection.scrollIntoView({
-        behavior: 'smooth',
+        behavior: scrollBehavior(),
         block: 'start'
       });
     }

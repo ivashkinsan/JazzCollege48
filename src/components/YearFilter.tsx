@@ -1,4 +1,5 @@
 import React from 'react';
+import { scrollBehavior } from '../utils/motion';
 import styles from './YearFilter.module.css';
 
 interface YearFilterProps {
@@ -10,7 +11,7 @@ interface YearFilterProps {
 const YearFilter: React.FC<YearFilterProps> = ({ years, selectedYear, onSelectYear }) => {
   const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.scrollIntoView({
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
       inline: 'center',
       block: 'nearest'
     });

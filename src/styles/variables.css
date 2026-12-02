@@ -92,3 +92,16 @@
   --gradient-card: linear-gradient(135deg, #FFFFFF 0%, #FDFBF8 100%);
   --gradient-section: linear-gradient(180deg, #FDFBF8 0%, #F5F1E8 100%);
 }
+
+/* Системная настройка «уменьшить движение»: анимации и плавная прокрутка отключаются.
+   JS-прокрутка проверяет то же самое через src/utils/motion.ts. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

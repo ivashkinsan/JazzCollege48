@@ -26,6 +26,9 @@ function Concerts({ concerts }: ConcertsProps) {
     setLightboxOpen(true);
   };
 
+  // 'null' как строка приходит из сериализации пустых полей — не печатаем
+  const real = (v?: string | null) => (v && v !== 'null' ? v : null);
+
   return (
     <> {/* Use Fragment to return multiple elements */}
       <div className={styles.concertsGrid}>
@@ -37,6 +40,8 @@ function Concerts({ concerts }: ConcertsProps) {
             year: 'numeric',
           });
           const primaryTag = concert.tags && concert.tags.length > 0 ? concert.tags[0] : '';
+          const venue = real(concert.venue);
+          const time = real(concert.time);
           const category = primaryTag || 'концерты';
 
           // For afisha, we only expect one cover image, so the gallery will contain only that.
@@ -75,8 +80,8 @@ function Concerts({ concerts }: ConcertsProps) {
                 </div>
 
                 <h3 className={styles.concertCardTitle}>{concert.title}</h3>
-                <p className={styles.concertCardVenue}>📍 {concert.venue}</p>
-                {concert.time && <p className={styles.concertCardTime}>🕐 {concert.time}</p>}
+                {venue && <p className={styles.concertCardVenue}>📍 {venue}</p>}
+                {time && <p className={styles.concertCardTime}>🕐 {time}</p>}
                 <div className={styles.concertCardDescription}><ReactMarkdown>{concert.content}</ReactMarkdown></div>
               </div>
             </article>

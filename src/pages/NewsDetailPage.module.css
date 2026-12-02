@@ -130,6 +130,14 @@
     text-align: center;
 }
 
+/* Подпись под обрезанной галереей: сколько фото осталось в слайдшоу */
+.galleryMore {
+    margin-top: var(--spacing-md);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
 .pageFooter {
   padding: var(--spacing-xl) 0;
   text-align: center;

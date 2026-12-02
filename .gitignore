@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Состояние инкрементального деплоя (какие файлы уже залиты на хостинг)
+.deploy-state.json
+
 # Environment variables
 .env
 

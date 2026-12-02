@@ -13,6 +13,9 @@ const categoryLabels: Record<string, string> = {
   // Добавьте другие категории по мере необходимости
 };
 
+// 'null' как строка приходит из сериализации пустых полей — не печатаем
+const real = (v?: string | null) => (v && v !== 'null' ? v : null);
+
 function ConcertsPreview() {
   const [afishaData, setAfishaData] = useState<AfishaItem[]>([]);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -100,8 +103,8 @@ function ConcertsPreview() {
                   </div>
 
                   <h3 className={styles.concertCardTitle}>{item.title}</h3>
-                  {item.venue && <p className={styles.concertCardVenue}>📍 {item.venue}</p>}
-                  {item.time && <p className={styles.concertCardTime}>🕐 {item.time}</p>}
+                  {real(item.venue) && <p className={styles.concertCardVenue}>📍 {real(item.venue)}</p>}
+                  {real(item.time) && <p className={styles.concertCardTime}>🕐 {real(item.time)}</p>}
                   <p className={styles.concertCardDescription}>
                     {(item.content || '').slice(0, 180)}
                     {(item.content || '').length > 180 && '...'}

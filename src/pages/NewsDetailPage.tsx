@@ -76,6 +76,8 @@ function NewsDetailPage() {
   }
 
   const allImages = Array.from(new Set(item.gallery?.map(p => p.src) || [])).filter(Boolean).map(img => getVersionedAssetUrl(img as string));
+  // Галерея на странице — первые 20 миниатюр: страница весит меньше, полный список остаётся в лайтбоксе.
+  const visibleImages = allImages.slice(0, 20);
   const coverImage = item.cover?.src ? getVersionedAssetUrl(item.cover.src) : allImages[0];
   const dateStr = new Date(item.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
   const pageUrl = `${SITE_URL}/news/${item.slug}`;
@@ -156,7 +158,7 @@ function NewsDetailPage() {
           <section className={styles.gallerySection}>
             <h2>Галерея</h2>
             <div className={styles.galleryGrid}>
-              {allImages.map((src, index) => (
+              {visibleImages.map((src, index) => (
                 // figure + ссылка на полномерное фото: картинку видит краулер, а не только JS-лайтбокс.
                 <figure key={src} className={styles.galleryImageWrapper}>
                   <a
@@ -183,6 +185,11 @@ function NewsDetailPage() {
                 </figure>
               ))}
             </div>
+            {allImages.length > visibleImages.length && (
+              <p className={styles.galleryMore}>
+                Показаны первые {visibleImages.length} фото из {allImages.length} — остальные открываются в слайдшоу.
+              </p>
+            )}
           </section>
         )}
       </article>

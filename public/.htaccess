@@ -11,18 +11,17 @@ IndexIgnore .htaccess */.??* *~ *# */HEADER */TEST */*~
   # 1) http → https.
   #
   #    ПРОВЕРЕНО 02.12.2026 на этом хостинге: nginx снимает TLS и проксирует запрос
-  #    в Apache по http, при этом НЕ передаёт ни X-Forwarded-For, ни X-Forwarded-Proto.
-  #    Следствия:
-  #      • %{HTTPS} для Apache ВСЕГДА "off", поэтому правило «RewriteCond %{HTTPS} off»
-  #        редиректит каждый URL сам на себя → бесконечный 301 и полностью недоступный
-  #        сайт (страницы, /index.html, /data/*.json, .pdf, .txt, /manifest.webmanifest).
-  #        Статика (.js/.css/картинки) выживала только потому, что её nginx отдаёт
-  #        с диска, не доходя до Apache;
-  #      • определить схему клиента в .htaccess на этом хостинге НЕВОЗМОЖНО.
-  #    Поэтому http→https нужно включить на стороне nginx — в панели хостинга
-  #    («редирект с HTTP на HTTPS»). Правило ниже оставлено на случай, если хостинг
-  #    начнёт присылать X-Forwarded-Proto: тогда оно сработает и цикла не даст
-  #    (при отсутствии заголовка оно не срабатывает вообще).
+  #    в Apache по http. Что при этом передаётся:
+  #      • X-Forwarded-Proto — ДА, отражает схему клиента (http/https). На нём и
+  #        строим редирект;
+  #      • X-Forwarded-For — НЕТ;
+  #      • %{HTTPS} для Apache — ВСЕГДА "off".
+  #    Поэтому нельзя проверять схему через «RewriteCond %{HTTPS} off»: на прокси это
+  #    всегда истина и каждый URL редиректится сам на себя — бесконечный 301 и полностью
+  #    недоступный сайт (страницы, /index.html, /data/*.json, .pdf, .txt,
+  #    /manifest.webmanifest). Статика (.js/.css/картинки) выживала только потому, что
+  #    её nginx отдаёт с диска, не доходя до Apache. Ветка-подстраховка по
+  #    X-Forwarded-For ровно так и зациклила сайт — она убрана, не возвращайте.
   #    Проверка после деплоя: curl -I https://jazzcollege48.ru/index.html → 200.
   RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
   RewriteRule ^ https://jazzcollege48.ru%{REQUEST_URI} [R=301,L]

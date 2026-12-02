@@ -9,6 +9,7 @@ import { Seo } from '../components/Seo';
 import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, achievementSchema } from '../utils/schema';
 import { SITE_URL } from '../constants/site';
+import { scrollBehavior } from '../utils/motion';
 
 // Helper to get unique years from achievement items
 const getUniqueYears = (items: Achievement[]): number[] => {
@@ -54,7 +55,7 @@ function AchievementsPage() {
       return;
     }
     setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
   }, [selectedYear]);
 

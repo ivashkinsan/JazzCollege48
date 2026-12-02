@@ -8,6 +8,7 @@ import { Seo } from '../components/Seo';
 import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, graduateSchema } from '../utils/schema';
 import { SITE_URL } from '../constants/site';
+import { scrollBehavior } from '../utils/motion';
 
 // Группировка выпускников по пятилетиям
 const groupByFiveYears = (graduatesList: Graduate[]) => {
@@ -69,7 +70,7 @@ function GraduatesPage() {
     }
     
     setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
     
   }, [activeDecade]);

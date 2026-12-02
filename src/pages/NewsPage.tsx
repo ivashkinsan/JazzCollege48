@@ -8,6 +8,7 @@ import { getVersionedAssetUrl } from '../utils/assetVersion';
 import { Seo } from '../components/Seo';
 import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, newsArticleSchema } from '../utils/schema';
+import { scrollBehavior } from '../utils/motion';
 import { SITE_URL } from '../constants/site';
 
 import ReactMarkdown from 'react-markdown';
@@ -58,7 +59,7 @@ function NewsPage() {
     }
     
     setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
     
   }, [selectedYear, selectedCategory]);
@@ -89,7 +90,7 @@ function NewsPage() {
 
   const handleFilterClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.scrollIntoView({
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
       inline: 'center',
       block: 'nearest'
     });
