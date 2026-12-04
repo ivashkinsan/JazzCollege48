@@ -6,7 +6,7 @@ import styles from './VideosPage.module.css';
 import VideoCard from '../components/VideoCard';
 import YearFilter from '../components/YearFilter';
 import { Seo } from '../components/Seo';
-import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, videoSchema } from '../utils/schema';
 import { scrollBehavior } from '../utils/motion';
 import { SITE_URL } from '../constants/site';
@@ -77,7 +77,6 @@ function VideosPage() {
       />
       <section className={styles.hero}>
         <div className="container">
-          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Видео</h1>
           <p className={styles.subtitle}>
             Видеозаписи концертов, мастер-классов и мероприятий эстрадного отделения

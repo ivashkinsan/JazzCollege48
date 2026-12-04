@@ -6,7 +6,7 @@ import Lightbox from '../components/Lightbox';
 import styles from './NewsPage.module.css';
 import { getVersionedAssetUrl } from '../utils/assetVersion';
 import { Seo } from '../components/Seo';
-import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, newsArticleSchema } from '../utils/schema';
 import { scrollBehavior } from '../utils/motion';
 import { SITE_URL } from '../constants/site';
@@ -134,7 +134,6 @@ function NewsPage() {
       {seo}
       <section className={styles.hero}>
         <div className="container">
-          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Новости</h1>
           <p className={styles.subtitle}>
             Концерты, мастер-классы, конкурсы и все события

@@ -1,0 +1,1470 @@
+{
+    "generatedAt":  "2026-12-03",
+    "source":  "docs/library-resources-ru.md (8 обходов, 03.12.2026)",
+    "note":  "Ссылки проверены HTTP-запросом; новые категории нужно добавить в массив categories файла public/data/library.json",
+    "newCategories":  [
+                          "Джазовое образование",
+                          "Ноты и учебные материалы",
+                          "Технологии в обучении"
+                      ],
+    "links":  [
+                  {
+                      "id":  100,
+                      "title":  "Игорь Бутман (официальный сайт)",
+                      "description":  "Саксофонист, народный артист России: биография, проекты, афиша, билеты",
+                      "url":  "https://igorbutman.com/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  101,
+                      "title":  "Олег Киреев",
+                      "description":  "Официальный сайт саксофониста: афиша квартета, записи",
+                      "url":  "https://olegkireev.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  102,
+                      "title":  "Дмитрий Мосьпан",
+                      "description":  "Саксофонист, руководитель MosJazz Quartet: проекты и концерты",
+                      "url":  "https://www.dmospan.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  103,
+                      "title":  "Алексей Бадьянов",
+                      "description":  "Джазовый гитарист: мейнстрим, чикагский джаз, джаз-мануш",
+                      "url":  "https://badyanov.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  104,
+                      "title":  "Алексей Кузнецов",
+                      "description":  "Гитарист и педагог: биография, записи, новости",
+                      "url":  "http://www.alekseykuznetsov.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  105,
+                      "title":  "Антон Давидянц",
+                      "description":  "Бас-гитарист и контрабасист: концерты, мастер-классы, обучение",
+                      "url":  "https://antondavidyants.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  106,
+                      "title":  "Анна Бутурлина",
+                      "description":  "Джазовая вокалистка: записи, расписание, фото и видео",
+                      "url":  "http://buturlina.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  107,
+                      "title":  "Карина Кожевникова",
+                      "description":  "Джазовая певица, аранжировщик и педагог",
+                      "url":  "https://karinakozhevnikova.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  108,
+                      "title":  "Ирина Родилес",
+                      "description":  "Персональный сайт вокалистки: джаз, блюз, соул",
+                      "url":  "https://www.irinarodiles.com/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  109,
+                      "title":  "Сабина Вартанова",
+                      "description":  "Джазовая певица, исполнительница собственных песен",
+                      "url":  "http://www.sabinavartanova.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  110,
+                      "title":  "Антон Ярославский",
+                      "description":  "Джазовый вокалист: от Синатры до советской песни",
+                      "url":  "https://antonyaroslavskiy-jazz.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  111,
+                      "title":  "Евгений Лебедев",
+                      "description":  "Пианист, композитор, педагог: курс по импровизации и гармонии",
+                      "url":  "https://elebedev.com/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  112,
+                      "title":  "Алексей Черемизов",
+                      "description":  "Джазовый пианист и продюсер: личная страница",
+                      "url":  "http://www.cheremizov.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  113,
+                      "title":  "Дмитрий Болдырь",
+                      "description":  "Пианист, педагог, мультиинструменталист",
+                      "url":  "https://boldyr.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  114,
+                      "title":  "Сергей Редькин",
+                      "description":  "Официальный сайт пианиста (русская версия)",
+                      "url":  "http://sergeyredkin.com/ru",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  115,
+                      "title":  "Георгий Баранов",
+                      "description":  "Скрипач, композитор и педагог: джаз, авторские треки",
+                      "url":  "https://www.georgebaranov.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  116,
+                      "title":  "Джаз.Ру — лента новостей",
+                      "description":  "Полная лента новостей старейшего джазового издания России",
+                      "url":  "https://www.jazz.ru/newsreel/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  117,
+                      "title":  "Jazz-квадрат",
+                      "description":  "Новости джаза, обзоры дисков, интервью, репортажи",
+                      "url":  "https://jazzquad.ru/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  118,
+                      "title":  "Jazzmap — новости",
+                      "description":  "Новости российской джазовой сцены и мирового джаза",
+                      "url":  "https://www.jazzmap.ru/news/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  119,
+                      "title":  "Jazz-Visit — новости джаза",
+                      "description":  "Джазовая жизнь Казани и России: анонсы, репортажи, интервью",
+                      "url":  "https://jazz-visit.com/jazz-news",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  120,
+                      "title":  "Институт музыкальных инициатив (ИМИ)",
+                      "description":  "Исследования и медиа о музыкальной индустрии, образовательные проекты",
+                      "url":  "https://i-m-i.ru/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  121,
+                      "title":  "Журнал «Музыкальная академия»",
+                      "description":  "Ежеквартальный научно-теоретический журнал о музыке",
+                      "url":  "https://mus.academy/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  122,
+                      "title":  "Джаз.Ру: Джазовое образование в России",
+                      "description":  "Учебные заведения, программы и материалы по джазовому образованию",
+                      "url":  "https://www.jazz.ru/education/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  123,
+                      "title":  "Джаз.Ру: новости джазового образования",
+                      "description":  "Лента публикаций по теме джазового образования",
+                      "url":  "https://www.jazz.ru/tag/jazz-education/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  124,
+                      "title":  "Jazz Across Borders",
+                      "description":  "Форум-фест и профессиональная платформа джазового сообщества России",
+                      "url":  "https://jazzrussia.com/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  125,
+                      "title":  "Форум джазовых педагогов (JAB)",
+                      "description":  "Всероссийский научно-практический форум по джазовому образованию",
+                      "url":  "https://jazzrussia.com/program/teachers-forum/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  126,
+                      "title":  "Новости Jazz Across Borders",
+                      "description":  "Новости и пресс-материалы форум-феста для педагогов",
+                      "url":  "https://jazzrussia.com/news/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  127,
+                      "title":  "Форум джазовых педагогов (Московский джазовый фестиваль)",
+                      "description":  "Всероссийский форум по джазовому образованию Фонда Игоря Бутмана",
+                      "url":  "https://moscowjazzfest.com/jazz-educators-forum/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  128,
+                      "title":  "JazzPeople",
+                      "description":  "Портал о джазе: новости, интервью, обзоры, материалы об образовании",
+                      "url":  "https://jazzpeople.ru/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  129,
+                      "title":  "Журнал «Музыкальное искусство и образование»",
+                      "description":  "Научное издание о музыкальном образовании (общем, дополнительном, профессиональном)",
+                      "url":  "http://musart-edu.ru/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  130,
+                      "title":  "Джаз.Ру: книги о джазе",
+                      "description":  "Библиотека публикаций и книг о джазе на портале «Джаз.Ру»",
+                      "url":  "https://www.jazz.ru/library/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  131,
+                      "title":  "НСПОРТАЛ: методические материалы по музыке",
+                      "description":  "Разработки, презентации и статьи преподавателей музыки и ДМШ",
+                      "url":  "https://nsportal.ru/shkola/muzyka",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  132,
+                      "title":  "MusicAcademy",
+                      "description":  "Онлайн-тренажёр по сольфеджио: упражнения на слух и теория",
+                      "url":  "https://musicacademy.app/ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  133,
+                      "title":  "Solf.pro",
+                      "description":  "Интерактивный курс теории музыки: ноты, ритм, интервалы, гармония",
+                      "url":  "https://solf.pro/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  134,
+                      "title":  "Guido",
+                      "description":  "Тренажёр музыкального слуха, диктанты, интервалы и аккорды онлайн",
+                      "url":  "https://guido.study/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  135,
+                      "title":  "Solfeggio Online",
+                      "description":  "Бесплатный онлайн-тренажёр по сольфеджио для детей и взрослых",
+                      "url":  "https://solfeggioonline.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  136,
+                      "title":  "Solfox",
+                      "description":  "Тренажёры для развития слуха, теория музыки и видеоуроки",
+                      "url":  "https://solfox.net/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  137,
+                      "title":  "MuseScore (рус.)",
+                      "description":  "Бесплатный нотный редактор: запись, воспроизведение и печать нот",
+                      "url":  "https://musescore.org/ru",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  138,
+                      "title":  "Издательство «Музыка»: интерактивные издания",
+                      "description":  "Интерактивные учебные пособия для ДМШ и ДШИ",
+                      "url":  "https://www.musica.ru/page/interactive",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  139,
+                      "title":  "Единая коллекция ЦОР",
+                      "description":  "Цифровые учебные материалы: интерактивные задания, анимации, модели",
+                      "url":  "https://school-collection.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  140,
+                      "title":  "MVSep",
+                      "description":  "Нейросеть: разделение трека на вокал и инструменты, русский интерфейс",
+                      "url":  "https://mvsep.com/ru/home",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  141,
+                      "title":  "NeuroFolder: нейросети для музыкантов",
+                      "description":  "Каталог ИИ-сервисов: стемы, сведение, транскрипция в ноты",
+                      "url":  "https://neurofolder.com/catalog/dlya-kogo/dlya-muzykantov",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  142,
+                      "title":  "Джаз.Ру: технологии для музыкантов",
+                      "description":  "Архив публикаций о технике и технологиях для джазовых музыкантов",
+                      "url":  "https://www.jazz.ru/technology/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  143,
+                      "title":  "Цифровые технологии в музыкальном образовании: систематический обзор",
+                      "description":  "Обзор трендов научных исследований о цифровых технологиях в музыкальном образовании",
+                      "url":  "https://cyberleninka.ru/article/n/tsifrovye-tehnologii-v-sovremennom-muzykalnom-obrazovanii-sistematicheskiy-obzor-trendov-nauchnyh-issledovaniy-v-mezhstranovoy",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  144,
+                      "title":  "Цифровые технологии и ИИ в музыкальном образовании",
+                      "description":  "Анализ внедрения цифровых инструментов и искусственного интеллекта в обучение",
+                      "url":  "https://cyberleninka.ru/article/n/tsifrovye-tehnologii-i-iskusstvennyy-intellekt-v-muzykalnom-obrazovanii-transformatsiya-podhodov-didakticheskiy-potentsial-i",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  145,
+                      "title":  "Технологии дополненной реальности в музыкальном образовании",
+                      "description":  "Принципы AR/VR и сценарии их применения в музыкальном искусстве и обучении",
+                      "url":  "https://cyberleninka.ru/article/n/tehnologii-dopolnennoy-realnosti-v-muzykalnom-iskusstve-i-obrazovanii",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  146,
+                      "title":  "Направления использования ИИ в высшем музыкальном образовании",
+                      "description":  "Научная статья о перспективах применения ИИ в музыкальных вузах",
+                      "url":  "https://sci.ru/articles/35852",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  200,
+                      "title":  "Сергей Бондаренко — блог трубача",
+                      "description":  "Блог о джазовой импровизации и развитии слуха, упражнения и опыт",
+                      "url":  "https://serjbondjazz.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  201,
+                      "title":  "Евгений Алимов (труба)",
+                      "description":  "Трубач и педагог, лауреат всероссийских и международных конкурсов",
+                      "url":  "https://www.alimovtrumpet.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  202,
+                      "title":  "Сергей Кондратьев (контрабас)",
+                      "description":  "Контрабасист, бас-гитарист и композитор: проекты, записи, контакты",
+                      "url":  "http://kondrabass.com/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  203,
+                      "title":  "Братья Ивановы",
+                      "description":  "Джазовый дуэт и продюсерский центр: Андрей Иванов (контрабас) и Михаил Иванов",
+                      "url":  "http://ivanovbrothers.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  204,
+                      "title":  "Jazz Factory (Санкт-Петербург)",
+                      "description":  "Джазовый проект барабанщика Вадима Хотина: состав, репертуар, концерты",
+                      "url":  "https://jazzfactory.ru/",
+                      "category":  "Оркестры",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  205,
+                      "title":  "DrumCalendar",
+                      "description":  "Календарь конкурсов барабанщиков и исполнителей на ударной установке в России",
+                      "url":  "https://drumcalendar.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  206,
+                      "title":  "EverJazz (Екатеринбург)",
+                      "description":  "Джаз-клуб и фестиваль Jazz Day: афиша, проекты, мастер-классы",
+                      "url":  "https://www.everjazz.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Екатеринбург",
+                      "details":  null
+                  },
+                  {
+                      "id":  207,
+                      "title":  "Jazzed in Siberia (Новосибирск)",
+                      "description":  "Молодёжный джазовый фестиваль-платформа: участие, обучение, обмен опытом",
+                      "url":  "https://jazzedinsiberia.com/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Новосибирск",
+                      "details":  null
+                  },
+                  {
+                      "id":  208,
+                      "title":  "Международный фестиваль EverJazz",
+                      "description":  "Крупный уральский джазовый фестиваль: программа, сцены, лекторий",
+                      "url":  "https://ejazzfest.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Екатеринбург",
+                      "details":  null
+                  },
+                  {
+                      "id":  209,
+                      "title":  "Радио Jazz (89.1 FM)",
+                      "description":  "Первая российская джазовая радиостанция: эфир, подкасты, программы о музыкантах",
+                      "url":  "https://radiojazzfm.ru/",
+                      "category":  "Подкасты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  210,
+                      "title":  "Радио Филармонии джазовой музыки",
+                      "description":  "Эфир и подкасты Филармонии джаза (Санкт-Петербург), авторские программы",
+                      "url":  "https://jazz-hall.ru/radio/",
+                      "category":  "Подкасты",
+                      "city":  "Санкт-Петербург",
+                      "details":  null
+                  },
+                  {
+                      "id":  211,
+                      "title":  "Подкаст «JAZZ по-русски»",
+                      "description":  "Подкаст о джазе на русском языке, более 400 выпусков",
+                      "url":  "https://music.yandex.ru/album/12568413",
+                      "category":  "Подкасты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  212,
+                      "title":  "Openjazzbook — библиотека джазовых нот",
+                      "description":  "Открытый архив нот джазовых стандартов, транскрипций соло и текстов",
+                      "url":  "https://www.openjazzbook.com/ru",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  213,
+                      "title":  "Нотный архив Бориса Тараканова: джазовые стандарты",
+                      "description":  "Бесплатные ноты джаза, блюза и свинга без регистрации",
+                      "url":  "https://notes.tarakanov.net/katalog/zhanri/dzhazovie-standarti/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  214,
+                      "title":  "Boutique Project: библиотека",
+                      "description":  "Ноты, словарь терминов и музыкальные инструменты онлайн (метроном, слух, генератор мелодий)",
+                      "url":  "https://boutique-project.ru/library",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  215,
+                      "title":  "Основы джазовой импровизации в классе фортепиано",
+                      "description":  "Методическая разработка педагога для ДМШ и ДШИ",
+                      "url":  "https://nsportal.ru/kultura/muzykalnoe-iskusstvo/library/2016/10/16/osnovy-dzhazovoy-improvizatsii-v-klasse-fortepiano-v",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  216,
+                      "title":  "Jazzmap: контрабас в джазе",
+                      "description":  "Учебная статья об инструменте: роль, приёмы, walking bass",
+                      "url":  "https://www.jazzmap.ru/instrument/kontrabas.php",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  217,
+                      "title":  "Jazzmap: джазовые барабанщики",
+                      "description":  "Учебная статья об ударной установке в джазе и её мастерах",
+                      "url":  "https://www.jazzmap.ru/percussions.php",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  218,
+                      "title":  "JazzHub",
+                      "description":  "Русскоязычный блог о джазе: история, педагоги, методики обучения",
+                      "url":  "https://jazzhub.ru/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  219,
+                      "title":  "Обучение основам джазовой импровизации на клавишных",
+                      "description":  "Научная статья с методическими рекомендациями и примерами упражнений",
+                      "url":  "https://cyberleninka.ru/article/n/obuchenie-osnovam-dzhazovoy-improvizatsii-na-klavishnyh-instrumentah-sovremennye-podhody",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  220,
+                      "title":  "Специфика обучения навыкам джазовой импровизации",
+                      "description":  "Статья о подготовке будущего учителя музыки к джазовой импровизации",
+                      "url":  "https://cyberleninka.ru/article/n/spetsifika-obucheniya-navykam-dzhazovoy-improvizatsii-v-professionalnoy-podgotovke-buduschego-uchitelya-muzyki",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  221,
+                      "title":  "Musicca: виртуальное фортепиано",
+                      "description":  "Фортепиано в браузере с показом нот и записью исполнения, плюс упражнения",
+                      "url":  "https://www.musicca.com/ru/fortepiano",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  222,
+                      "title":  "GuitarTuner: онлайн-аккомпанемент",
+                      "description":  "Генератор аккомпанемента: 17 гармоний, включая 12-тактовый блюз и ii–V–I, любая тональность",
+                      "url":  "https://guitartuner.online/ru/backing-track",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  223,
+                      "title":  "Backing Tracks",
+                      "description":  "Бесплатные минусовки и браузерные инструменты: метроном, тюнер, смена темпа и тональности",
+                      "url":  "https://backingtracks.co/ru",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  300,
+                      "title":  "Максим Пиганов (тромбон)",
+                      "description":  "Джазовый тромбонист, аранжировщик, руководитель ансамбля The Trombone Show",
+                      "url":  "https://piganovmax.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  301,
+                      "title":  "Анастасия Иванова (Anastasia Jazzy)",
+                      "description":  "Тромбон и вокал, джазовая импровизация, концерты",
+                      "url":  "https://anastasiajazzy.com/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  302,
+                      "title":  "Денис Шульгин и ViolinJazz квартет",
+                      "description":  "Московский квартет скрипичного джаза: афиша, записи, проекты",
+                      "url":  "https://www.violinjazz.ru/ru",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  303,
+                      "title":  "Самарское джазовое движение",
+                      "description":  "Джазовая студия, клуб и фестивальные проекты Самары",
+                      "url":  "https://samarajazz.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Самара",
+                      "details":  null
+                  },
+                  {
+                      "id":  304,
+                      "title":  "Jazz-весна в Самаре",
+                      "description":  "Международный фестиваль Самарской филармонии (раз в два года, март)",
+                      "url":  "https://filarm.ru/festivals/festival3.html",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Самара",
+                      "details":  null
+                  },
+                  {
+                      "id":  305,
+                      "title":  "Джазовый фестиваль в Перми",
+                      "description":  "Пермский джазовый фестиваль и проект «Пермский джазовый период»",
+                      "url":  "https://jazz-perm.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Пермь",
+                      "details":  null
+                  },
+                  {
+                      "id":  306,
+                      "title":  "Приморская краевая филармония",
+                      "description":  "Организатор Международного джазового фестиваля во Владивостоке",
+                      "url":  "https://primfil.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Владивосток",
+                      "details":  null
+                  },
+                  {
+                      "id":  307,
+                      "title":  "Школа джазового скрипача",
+                      "description":  "Онлайн-школа и учебные материалы по джазовой скрипке",
+                      "url":  "https://jazzviolin.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  308,
+                      "title":  "Summer Jazz School",
+                      "description":  "Летняя джазовая школа: курсы для инструменталистов и вокалистов, аранжировка, импровизация",
+                      "url":  "https://summerjazzschool.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  309,
+                      "title":  "Jazzology",
+                      "description":  "Детские джазовые ансамбли и летний творческий кемп для подростков (Москва)",
+                      "url":  "https://jazzology.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  310,
+                      "title":  "Летняя творческая школа «Академия джаза»",
+                      "description":  "Летняя школа Академии джаза Игоря Бутмана: программа и отчётный концерт",
+                      "url":  "https://jazzacademy.ru/summer_school",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  311,
+                      "title":  "JazzPeople: джазовое образование",
+                      "description":  "Обзор российских и зарубежных учебных заведений, где учат джазу",
+                      "url":  "https://jazzpeople.ru/jazz-in-city/dzhazovoe-obrazovanie/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  312,
+                      "title":  "Интеграция AR и VR в образование: тренды, вызовы, перспективы",
+                      "description":  "Научный анализ эффективности AR/VR в школьном образовании",
+                      "url":  "https://cyberleninka.ru/article/n/integratsiya-dopolnennoy-realnosti-ar-i-virtualnoy-realnosti-vr-v-obrazovanie-trendy-vyzovy-i-perspektivy",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  313,
+                      "title":  "VR и AR в профессиональном музыкальном образовании России и Китая",
+                      "description":  "Статья об интеграции иммерсивных технологий в подготовку музыкантов",
+                      "url":  "https://scipress.ru/pedagogy/articles/integratsiya-virtualnoj-i-dopolnennoj-realnosti-v-professionalnoe-muzykalnoe-obrazovanie-rossii-i-kitaya.html",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  314,
+                      "title":  "ИКТ на уроках слушания музыки и музыкальной литературы",
+                      "description":  "Опыт педагога ДМШ/ДШИ: цифровые материалы на уроках",
+                      "url":  "https://vremyarazvitiya.ru/publikacii/materialy/primenenie-ikt-na-urokah-slushaniya-muzyki-i-muzykalnoy-literatury-v-dmsh-i-dshi-1e63c041",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  315,
+                      "title":  "Информационные технологии в музыкальном образовании",
+                      "description":  "Обзор роли и видов ИТ в ДМШ и ДШИ, методический материал",
+                      "url":  "https://liarte.ru/referat/muzyikalnaya-informatika/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  316,
+                      "title":  "Сборник «557 джазовых стандартов»",
+                      "description":  "Крупный сборник нот джазовых стандартов, скачивание без регистрации",
+                      "url":  "https://notes.tarakanov.net/katalog/kompozitsii/sbornik-557-dzhazovih-standartov_2/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  400,
+                      "title":  "Журнал «Музыка в школе»",
+                      "description":  "Научно-методический журнал о преподавании музыки: история, теория, методика, материалы для педагогов",
+                      "url":  "http://www.art-in-school.ru/music/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  401,
+                      "title":  "Образовательные джазовые YouTube-каналы (обзор)",
+                      "description":  "Подборка русскоязычных каналов о джазовой гармонии, импровизации и технике игры",
+                      "url":  "https://jazzhub.ru/obrazovatelnye-dzhazovye-youtube-kanaly-dlya-muzykantov-i-lyubiteley/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  402,
+                      "title":  "Методическое объединение «Эстрадно-джазовое» (Санкт-Петербург)",
+                      "description":  "Преподаватели эстрадно-джазового филиала детской школы искусств: опыт и методики",
+                      "url":  "https://ocev.spb.ru/predmetno-metodicheskoe-obedinenie-estradno-dzhazovoe/",
+                      "category":  "Джазовое образование",
+                      "city":  "Санкт-Петербург",
+                      "details":  null
+                  },
+                  {
+                      "id":  403,
+                      "title":  "Уроки джазовой импровизации (musicimprovisation.ru)",
+                      "description":  "Занятия джазовой импровизацией и фортепиано: программа и материалы педагога",
+                      "url":  "https://musicimprovisation.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  404,
+                      "title":  "Онлайн-школа джазовой импровизации на гитаре",
+                      "description":  "Авторские видеокурсы и видео-нотные сборники по джазовой гитаре",
+                      "url":  "https://school.jazzguitarlessons.online/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  405,
+                      "title":  "ДШИ «Пастораль»: эстрадно-джазовое отделение",
+                      "description":  "Отделение эстрадно-джазового искусства: эстрадное пение, эстрадное фортепиано",
+                      "url":  "https://pastoral.ucoz.ru/index/otdelenie_ehstradno_dzhazovogo_iskusstva/0-23",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  406,
+                      "title":  "Фрязинская ДШИ: эстрадно-джазовое отделение",
+                      "description":  "Пример детской школы искусств с эстрадно-джазовым отделением: программы и контакты",
+                      "url":  "https://frdshi.ru/o-shkole/otdely/estradno-dzhazovoe-otdelenie",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Фрязино",
+                      "details":  null
+                  },
+                  {
+                      "id":  407,
+                      "title":  "musicafè: тюнер, метроном, аккорды",
+                      "description":  "Бесплатное приложение: тюнер, метроном, песенник и синхронный режим для репетиций",
+                      "url":  "https://musicafesuite.com/ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  408,
+                      "title":  "«Метроном и тюнер» в RuStore",
+                      "description":  "Приложение для Android из российского магазина: метроном и тюнер для занятий",
+                      "url":  "https://www.rustore.ru/catalog/app/com.netigen.metronome_pitchfork",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  500,
+                      "title":  "Уроки джаза с Даниилом Крамером (Rutube)",
+                      "description":  "Плейлист из 21 видео: джазовое фортепиано, лады, ритм, импровизация",
+                      "url":  "https://rutube.ru/plst/885906/",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  501,
+                      "title":  "Школа-студия Vocalette: джазовый вокал",
+                      "description":  "Курс джазового вокала для детей от 7 лет и взрослых",
+                      "url":  "https://vocalette.ru/jazz-vocal/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  502,
+                      "title":  "Академия Образцовой: эстрадно-джазовый вокал для детей",
+                      "description":  "Программа для детей: вокальная техника и стилистика эстрадно-джазовой музыки",
+                      "url":  "https://obraztsova-academy.ru/work/jazzvocal_children/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Санкт-Петербург",
+                      "details":  null
+                  },
+                  {
+                      "id":  503,
+                      "title":  "Школа Юрия Гончара: эстрадно-джазовый вокал",
+                      "description":  "Эстрадно-джазовый вокал для детей от 4 лет и взрослых",
+                      "url":  "https://gonchar-school.ru/эстрадно-джазовый-вокал/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  504,
+                      "title":  "Школа джазовой импровизации Олега (Санкт-Петербург)",
+                      "description":  "Онлайн-курс джазовой импровизации для инструменталистов",
+                      "url":  "https://oleg-jazz-school.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Санкт-Петербург",
+                      "details":  null
+                  },
+                  {
+                      "id":  505,
+                      "title":  "Курс импровизации Константина Шпица",
+                      "description":  "Джазовая импровизация на фортепиано: от базовой теории до сложной гармонии",
+                      "url":  "https://pianoimprovisation.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  506,
+                      "title":  "Курс джазовой импровизации Маши Куцковой",
+                      "description":  "Индивидуальные онлайн-уроки импровизации с обратной связью",
+                      "url":  "https://musimprov.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  507,
+                      "title":  "Jazz Line",
+                      "description":  "Онлайн-курсы импровизации, аккомпанемента и исполнительского мастерства",
+                      "url":  "https://jazzacademia.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  508,
+                      "title":  "Piano Voice Academy",
+                      "description":  "Курс джазовой импровизации на фортепиано для начинающих",
+                      "url":  "https://pianovoiceacademy.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  509,
+                      "title":  "Онлайн-курс по джазовым ладам (juliarts)",
+                      "description":  "Курс о ладах и гармонии для тех, кто осваивает импровизацию",
+                      "url":  "https://online.juliarts.ru/jazz_kurs_new",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  510,
+                      "title":  "Курс джазовой импровизации для педагогов-пианистов",
+                      "description":  "Аранжировка, босса-нова, альтерированные аккорды — для преподавателей",
+                      "url":  "https://art.allegromusic.ru/jazz_improv",
+                      "category":  "Образовательные учреждения",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  511,
+                      "title":  "Джазовое агентство Льва Кушнира",
+                      "description":  "Каталог российских джазовых артистов и коллективов, от диксиленда до хард-бопа",
+                      "url":  "https://ejazz.ru/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  600,
+                      "title":  "Джаз.Ру: джазовые конкурсы",
+                      "description":  "Лента публикаций о джазовых конкурсах России и мира",
+                      "url":  "https://www.jazz.ru/category/competitions/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  601,
+                      "title":  "Джаз.Ру: справочник джазовых фестивалей",
+                      "description":  "Описания джазовых фестивалей и фестивальных школ",
+                      "url":  "https://www.jazz.ru/festival/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  602,
+                      "title":  "Фестиваль «Джаз в Кремле»",
+                      "description":  "Международный фестиваль импровизационной музыки в Казанском Кремле, XX сезон",
+                      "url":  "https://jazzkazan.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Казань",
+                      "details":  "Telegram: https://t.me/s/jazzkazan, группа VK: https://vk.com/jazz_kremlin_kazan"
+                  },
+                  {
+                      "id":  603,
+                      "title":  "Джазовый фестиваль в парке «Швейцария»",
+                      "description":  "Фестиваль «Осень в Швейцарии»: 170 музыкантов, мастер-классы и лекции",
+                      "url":  "https://swissparknn.ru/dzhazovyy-festival-2026-1-den/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Нижний Новгород",
+                      "details":  "Афиша парка: https://swissparknn.ru/category/afisha/"
+                  },
+                  {
+                      "id":  604,
+                      "title":  "Jazzmap: джазовые клубы России",
+                      "description":  "Список джаз-клубов и залов с адресом, телефоном и расписанием концертов",
+                      "url":  "https://www.jazzmap.ru/clubs/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  null,
+                      "details":  "Городские вкладки: Москва, Санкт-Петербург, Екатеринбург, Ростов-на-Дону, Сочи, Воронеж, Ярославль"
+                  },
+                  {
+                      "id":  605,
+                      "title":  "Jazzmap: российские джазовые исполнители",
+                      "description":  "Биографические очерки джазовых инструменталистов и вокалистов, персональные страницы коллективов",
+                      "url":  "https://www.jazzmap.ru/bands/russian-jazzmen",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  606,
+                      "title":  "Центр исследования джаза",
+                      "description":  "Сбор и каталогизация материалов по истории российского джаза, образовательная работа",
+                      "url":  "https://www.jazz.ru/research/",
+                      "category":  "Джазовое образование",
+                      "city":  "Ярославль",
+                      "details":  null
+                  },
+                  {
+                      "id":  607,
+                      "title":  "Джаз.Ру: лекции о джазе",
+                      "description":  "Авторские лекции по истории и теории джаза",
+                      "url":  "https://www.jazz.ru/tag/jazzlectures/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  608,
+                      "title":  "Сериал Кена Бернса «Джаз» (русская версия)",
+                      "description":  "Русская версия документального сериала — раздел «для начинающих»",
+                      "url":  "https://www.jazz.ru/kenburnsjazz/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  609,
+                      "title":  "«Джаз 100»: телеверсия",
+                      "description":  "Документальный сериал о 100 годах джаза в России, 55 интервью",
+                      "url":  "https://www.jazz.ru/jazz100russia/",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  610,
+                      "title":  "Саша Машин: уроки джазовых барабанов",
+                      "description":  "11 уроков игры на барабанах в джазе от Yamaha Music Россия",
+                      "url":  "https://ru.yamaha.com/ru/web-musician/sashamashinlessons/",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  611,
+                      "title":  "Барабанная школа №1: джаз-курс",
+                      "description":  "Джаз-курс и онлайн-уроки барабанов школы Александра Климовича",
+                      "url":  "https://drumschool.ru/courses/jazz-kurs/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  "Онлайн-уроки: https://drumschool.ru/courses/online-lessons/, Rutube: https://rutube.ru/channel/61366069/"
+                  },
+                  {
+                      "id":  612,
+                      "title":  "Вокальная студия «До/Ля» (ЦДТ «Строгино»)",
+                      "description":  "Детский эстрадно-джазовый вокальный ансамбль, концерты и конкурсы",
+                      "url":  "https://strogin.ru/2144156",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  613,
+                      "title":  "Детская вокальная студия «Белый Пароход» (ВДНХ)",
+                      "description":  "Вокально-хоровая студия 7–18 лет, лицензия на образовательную деятельность",
+                      "url":  "https://vocalstudio-bp.ru/",
+                      "category":  "Образовательные учреждения",
+                      "city":  "Москва",
+                      "details":  null
+                  },
+                  {
+                      "id":  614,
+                      "title":  "Простой Ритм: онлайн-школа барабанов",
+                      "description":  "25 курсов, личный кабинет, виртуальные барабаны в браузере, бесплатный интенсив",
+                      "url":  "https://proritm.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  "Каталог курсов: https://proritm.ru/kursypr/, виртуальные барабаны: https://proritm.ru/virtual-drums/"
+                  },
+                  {
+                      "id":  615,
+                      "title":  "«Открытый урок»: раздел «Музыка»",
+                      "description":  "3 652 конспекта, презентации и рабочие листы по музыке для школы",
+                      "url":  "https://urok.1sept.ru/sections/music",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  "Курсы педагога: https://edu.1sept.ru/, вебинары: https://video.1sept.ru/"
+                  },
+                  {
+                      "id":  616,
+                      "title":  "Инфоурок",
+                      "description":  "Дистанционные курсы для учителей и библиотека методических материалов",
+                      "url":  "https://infourok.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  617,
+                      "title":  "Нейросеть Алиса AI",
+                      "description":  "Бесплатный ИИ-чат Яндекса: помощь педагогу в составлении планов урока и заданий",
+                      "url":  "https://alice.yandex.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  618,
+                      "title":  "Jazz Band Library (русская витрина)",
+                      "description":  "22 000+ аранжировок в PDF для биг-бэнда и вокального биг-бэнда",
+                      "url":  "https://jazzlib.com/ru/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  "Каталог: https://jazzlib.com/ru/catalog, блог: https://jazzlib.com/ru/blog"
+                  },
+                  {
+                      "id":  619,
+                      "title":  "Нотный архив Б. Тараканова: биг-бэнд",
+                      "description":  "Бесплатные партитуры и партии для биг-бэнда, формат MusicXML",
+                      "url":  "https://notes.tarakanov.net/katalog/instryменти/big-bend/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  620,
+                      "title":  "Джаз.Ру: интервью",
+                      "description":  "Коллекция интервью джазовых музыкантов старейшего российского джазового издания",
+                      "url":  "https://www.jazz.ru/category/interview/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  621,
+                      "title":  "Джаз.Ру: люди джаза",
+                      "description":  "Биографические очерки и портреты джазовых музыкантов",
+                      "url":  "https://www.jazz.ru/category/jazz-portraits/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  622,
+                      "title":  "Джаз.Ру: новые альбомы",
+                      "description":  "Лента релизов и рецензий на новые джазовые альбомы",
+                      "url":  "https://www.jazz.ru/category/albums/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  623,
+                      "title":  "Джаз.Ру: джазовые чарты",
+                      "description":  "Чарты и рейтинги джазовых релизов и концертов России",
+                      "url":  "https://www.jazz.ru/tag/jazz-charts/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  624,
+                      "title":  "Видеоканал «Джаз.Ру»",
+                      "description":  "Видеопубликации портала: концерты, интервью, репортажи",
+                      "url":  "https://www.jazz.ru/category/jazz-ru-video/",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  "YouTube: https://www.youtube.com/@JazzRuMagazineVideoChannel, Дзен: https://dzen.ru/jazz, Telegram: https://t.me/jazzrumagazine"
+                  },
+                  {
+                      "id":  625,
+                      "title":  "Образовательная платформа «Сферум»",
+                      "description":  "Платформа для школ и педагогов в MAX: разделы педагогу, родителю, администратору",
+                      "url":  "https://www.sferum.ru/",
+                      "category":  "Технологии в обучении",
+                      "city":  null,
+                      "details":  "Веб-версия: https://web.max.ru/, раздел для педагога: https://www.sferum.ru/teacher"
+                  },
+                  {
+                      "id":  700,
+                      "title":  "Джаз.Ру: репортажи",
+                      "description":  "Живые отчёты редакции о концертах и фестивалях России",
+                      "url":  "https://www.jazz.ru/category/jazz-ru-live-reviews/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  701,
+                      "title":  "Джаз.Ру: молодая сцена",
+                      "description":  "Подборки и интервью молодых джазовых музыкантов России",
+                      "url":  "https://www.jazz.ru/tag/new-artists/",
+                      "category":  "Музыканты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  702,
+                      "title":  "Джаз.Ру: теория джаза",
+                      "description":  "Статьи о гармонии, импровизации и джазовых приёмах",
+                      "url":  "https://www.jazz.ru/tag/jazz-theory/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  703,
+                      "title":  "Джаз.Ру: история джаза",
+                      "description":  "Очерки по истории джаза и российского джаза",
+                      "url":  "https://www.jazz.ru/tag/jazzhistoryarticles/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  704,
+                      "title":  "Джаз.Ру: авторские колонки",
+                      "description":  "Колонки редакции и постоянных авторов о сцене и образовании",
+                      "url":  "https://www.jazz.ru/category/column/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  705,
+                      "title":  "Джаз.Ру: джаз на радио",
+                      "description":  "Авторские радиопрограммы и эфирные джазовые проекты",
+                      "url":  "https://www.jazz.ru/category/jazz-radio/",
+                      "category":  "Подкасты",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  706,
+                      "title":  "Джаз.Ру: что слушать",
+                      "description":  "Рекомендации альбомов и исполнителей для слушателей и учеников",
+                      "url":  "https://www.jazz.ru/tag/listening-recommendations/",
+                      "category":  "Джазовое образование",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  707,
+                      "title":  "Джаз.Ру: избранные публикации",
+                      "description":  "Лента лучших публикаций портала за все годы издания",
+                      "url":  "https://www.jazz.ru/category/selected/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  708,
+                      "title":  "Джаз.Ру: рецензии на альбомы",
+                      "description":  "Рецензии на альбомы российских и зарубежных музыкантов",
+                      "url":  "https://www.jazz.ru/category/jazz-ru-record-reviews/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  709,
+                      "title":  "Джаз.Ру: джаз в кино",
+                      "description":  "Обзоры фильмов о джазе и о джазовых музыкантах",
+                      "url":  "https://www.jazz.ru/category/film/",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  710,
+                      "title":  "Джаз.Ру: анонсы концертов",
+                      "description":  "Предстоящие джазовые концерты и события России",
+                      "url":  "https://www.jazz.ru/category/events/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  711,
+                      "title":  "Авторы «Джаз.Ру»",
+                      "description":  "Список авторов портала с числом публикаций и личных страниц",
+                      "url":  "https://www.jazz.ru/authors/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  "Страницы авторов: https://www.jazz.ru/author/, внешний сайт автора: http://mainugin.ru/"
+                  },
+                  {
+                      "id":  712,
+                      "title":  "Архив публикаций «Джаз.Ру»",
+                      "description":  "Архивные страницы портала и выпуски журнала «Полный джаз» с 1998 года",
+                      "url":  "https://www.jazz.ru/mag/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  "Архив по годам: https://www.jazz.ru/mag/archive18.htm, печатный журнал: https://www.jazz.ru/paper-magazine/"
+                  },
+                  {
+                      "id":  713,
+                      "title":  "Афиша джаза в Москве",
+                      "description":  "Расписание джазовых и блюзовых концертов на месяц, билеты",
+                      "url":  "https://www.jazzmap.ru/afisha/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Москва",
+                      "details":  "Страницы по дням: https://www.jazzmap.ru/afisha/2026-12-03, билеты: https://ticketscloud.com"
+                  },
+                  {
+                      "id":  714,
+                      "title":  "Джаз в Петербурге: афиша",
+                      "description":  "Полная афиша джазовых концертов Петербурга на месяц вперёд",
+                      "url":  "https://www.jazzmap.ru/afisha/spb",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Санкт-Петербург",
+                      "details":  "Клубная страница: https://www.jazzmap.ru/rus/clubs/JFC-Jazz-Club.php, билеты клуба: https://jfc-club.spb.ru/"
+                  },
+                  {
+                      "id":  715,
+                      "title":  "Альбомы джаза и блюза",
+                      "description":  "Коллекция альбомов джаза, блюза и авангарда с прослушиванием",
+                      "url":  "https://www.jazzmap.ru/records/",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  716,
+                      "title":  "Джазовые группы и оркестры",
+                      "description":  "Каталог коллективов: от симфоджазовых оркестров до дуэтов",
+                      "url":  "https://www.jazzmap.ru/bands/jazzbands",
+                      "category":  "Оркестры",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  717,
+                      "title":  "Джаз-клубы Петербурга",
+                      "description":  "Список джаз-кафе и клубов с адресами и расписанием концертов",
+                      "url":  "https://www.jazzmap.ru/clubs/spb",
+                      "category":  "Порталы и журналы",
+                      "city":  "Санкт-Петербург",
+                      "details":  null
+                  },
+                  {
+                      "id":  718,
+                      "title":  "Нотный архив Тараканова: инструменты",
+                      "description":  "Раздел архива по инструментам и составам, бесплатно без регистрации",
+                      "url":  "https://notes.tarakanov.net/katalog/instryменти/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  "Приложение: net.tarakanov.notes (Google Play, RuStore, Galaxy Store, AppGallery)"
+                  },
+                  {
+                      "id":  719,
+                      "title":  "Ноты для вокальных ансамблей",
+                      "description":  "Ансамбли, дуэты, трио и квартеты с фильтром «Джаз, блюз, свинг»",
+                      "url":  "https://notes.tarakanov.net/katalog/instryменти/vokalinii-ansambli/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  720,
+                      "title":  "Ноты по музыкальным жанрам",
+                      "description":  "Жанровое дерево бесплатного нотного архива",
+                      "url":  "https://notes.tarakanov.net/katalog/zhanri/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  null
+                  },
+                  {
+                      "id":  721,
+                      "title":  "Джаз, блюз, свинг: ноты по инструментам",
+                      "description":  "Фильтры нот по инструментам и составам: биг-бэнд, тромбон, труба, флейта",
+                      "url":  "https://notes.tarakanov.net/katalog/zhanri/dzhaz/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  "Биг-бэнд, джазовый оркестр, валторна, вибрафон, маримба, саксофон-альт и тенор, аккордеон, сопрано"
+                  },
+                  {
+                      "id":  722,
+                      "title":  "Ноты «Орфей»",
+                      "description":  "Медиатека РГМЦ: 815 бесплатных изданий, фильтры по инструментам",
+                      "url":  "https://notes.orpheus.ru/",
+                      "category":  "Ноты и учебные материалы",
+                      "city":  null,
+                      "details":  "Композиторы: https://notes.orpheus.ru/composers, молодые композиторы: https://notes.orpheus.ru/composers/contemporaries"
+                  },
+                  {
+                      "id":  723,
+                      "title":  "Телерадиоцентр «Орфей» (РГМЦ)",
+                      "description":  "Радио, видео, ноты, афиша и каталог коллективов государственного центра",
+                      "url":  "https://orpheus.ru/ru",
+                      "category":  "Порталы и журналы",
+                      "city":  null,
+                      "details":  "Радио: https://radio.orpheus.ru, афиша: https://afisha.orpheus.ru, коллективы: https://bands.orpheus.ru"
+                  },
+                  {
+                      "id":  724,
+                      "title":  "Видео «Орфей»: джаз и мастер-классы",
+                      "description":  "Концерты, фестивали и мастер-классы в бесплатном видео",
+                      "url":  "https://video.orpheus.ru/ru",
+                      "category":  "Видео-уроки и каналы",
+                      "city":  null,
+                      "details":  "Джаз: https://video.orpheus.ru/ru/category/jazz, мастер-класс: https://video.orpheus.ru/ru/category/masterclass"
+                  },
+                  {
+                      "id":  725,
+                      "title":  "Большой Джазовый Оркестр п/у Петра Востокова",
+                      "description":  "Московский биг-бэнд, Гран-при «Усадьба-Джаз», резидент клуба Козлова",
+                      "url":  "https://www.jazz-orchestra.ru/",
+                      "category":  "Оркестры",
+                      "city":  "Москва",
+                      "details":  "О оркестре: https://www.jazz-orchestra.ru/about.html, Telegram: https://t.me/bolshoi_jazz_orchestra, VK: https://vk.com/club20012417"
+                  },
+                  {
+                      "id":  726,
+                      "title":  "Джаз-клуб Алексея Козлова",
+                      "description":  "Москва, Маросейка 9/2: афиша живой музыки на трёх сценах",
+                      "url":  "https://kozlovclub.ru/",
+                      "category":  "Конкурсы и фестивали",
+                      "city":  "Москва",
+                      "details":  "Джазета: https://kozlovclub.ru/gazeta/, Козлов ТВ: https://kozlovclub.ru/tv/, телефон +7 (495) 296-12-00"
+                  }
+              ]
+}

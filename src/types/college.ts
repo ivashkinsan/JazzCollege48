@@ -155,6 +155,8 @@ export interface LibraryLink {
   description: string;
   url: string;
   category: string;
+  city?: string | null;
+  details?: string | null;
 }
 
 export interface DaiProgram {

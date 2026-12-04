@@ -5,7 +5,7 @@ import Concerts from '../components/Concerts';
 import styles from './AfishaPage.module.css'; // Assuming we'll create this CSS module
 import { searchAfisha } from '../utils/search';
 import { Seo } from '../components/Seo';
-import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, eventSchema } from '../utils/schema';
 import { SITE_URL } from '../constants/site';
 
@@ -74,7 +74,6 @@ function AfishaPage() {
       {seo}
       <section className={styles.hero}>
         <div className="container">
-          <Breadcrumbs crumbs={crumbs} />
           <p className={styles.subtitle}>Афиша</p>
           <h1 className={styles.title}>Анонсы концертов и мероприятий</h1>
         </div>

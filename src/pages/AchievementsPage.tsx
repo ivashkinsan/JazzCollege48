@@ -6,7 +6,7 @@ import YearFilter from '../components/YearFilter';
 import styles from './AchievementsPage.module.css';
 import { loadAchievements } from '../data/achievementsLoader';
 import { Seo } from '../components/Seo';
-import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, achievementSchema } from '../utils/schema';
 import { SITE_URL } from '../constants/site';
 import { scrollBehavior } from '../utils/motion';
@@ -79,7 +79,6 @@ function AchievementsPage() {
 
       <section className={styles.hero}>
         <div className="container">
-          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Наши достижения</h1>
           <p className={styles.subtitle}>Победы на конкурсах и фестивалях</p>
         </div>

@@ -61,6 +61,51 @@
 }
 
 
+/* ===== Поиск ===== */
+.searchRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.searchClear {
+  flex: none;
+  width: 2.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.searchClear:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 .categoryBtn {
   padding: 0.5rem 1rem;
   border: 1px solid var(--border-color);
@@ -76,6 +121,32 @@
 .categoryBtn:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.categoryCount {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  min-width: 1.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+.categoryBtnActive .categoryCount {
+  background: var(--color-white);
+  color: var(--color-accent);
+}
+
+.resultsCount {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-lg);
+  max-width: 70ch;
 }
 
 .categoryBtnActive {
@@ -132,15 +203,47 @@
   color: inherit;
 }
 
+/* Карточка без ссылки (конкурсы/события без сайта). */
+.linkCard {
+  display: block;
+  padding: var(--spacing-md);
+  color: inherit;
+}
+
 .linkTitle {
   font-weight: 600;
   color: var(--color-text);
   margin-right: var(--spacing-sm);
 }
 
+.linkCity {
+  display: inline-block;
+  margin-right: var(--spacing-sm);
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
 .linkDescription {
   font-size: 0.9rem;
   color: var(--color-text-secondary);
+  max-width: 70ch;
+}
+
+.linkDetails {
+  display: block;
+  margin-top: var(--spacing-xs);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  max-width: 70ch;
+}
+
+.linkDetails a,
+.linkDescription a {
+  color: var(--color-accent);
 }
 
 

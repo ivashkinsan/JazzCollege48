@@ -5,7 +5,7 @@ import { asset } from '../utils/asset';
 import styles from './GraduatesPage.module.css';
 import { Link } from 'react-router-dom';
 import { Seo } from '../components/Seo';
-import { Breadcrumbs, breadcrumbJsonLd } from '../components/Breadcrumbs';
+import { breadcrumbJsonLd } from '../components/Breadcrumbs';
 import { collectionPageSchema, graduateSchema } from '../utils/schema';
 import { SITE_URL } from '../constants/site';
 import { scrollBehavior } from '../utils/motion';
@@ -98,7 +98,6 @@ function GraduatesPage() {
       />
       <section className={styles.hero}>
         <div className="container">
-          <Breadcrumbs crumbs={crumbs} />
           <h1 className={styles.title}>Выпускники эстрадного отделения</h1>
           <p className={styles.subtitle}>
             С 1981 года наше отделение выпустило более 1000 профессиональных музыкантов, 
